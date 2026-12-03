@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>P19 人群标签图谱</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: white briefing sheet, same system as the P16 tag map; one 1140px column, numbered sections read in order */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --soft:#f6f7f8;
+  --ink:#17191c; --ink-2:#4a4f57; --ink-3:#80868e;
+  --line:#e5e7ea; --line-2:#eef0f2;
+  --accent:#b8650a;
+  --amber-fg:#8f5300; --amber-bg:#fdf3e3; --amber-bd:#f0d3a1;
+  --blue-fg:#1f5a8a;  --blue-bg:#ebf3fb;  --blue-bd:#c6dbef;
+  --coral-fg:#a3372a; --coral-bg:#fcedeb; --coral-bd:#f1c5bf;
+  --teal-fg:#1c6a54;  --teal-bg:#e9f6f1;  --teal-bd:#bde3d5;
+  --violet-fg:#4a3f9a;--violet-bg:#f1effc;--violet-bd:#d3cdf3;
+  --sand-fg:#55595e;  --sand-bg:#f3f3f2;  --sand-bd:#dcdddb;
+  --sans:"IBM Plex Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-block:56px 72px}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h1{font-size:clamp(24px,3.4vw,32px);font-weight:600;letter-spacing:-.01em;line-height:1.25;margin:0;text-wrap:balance}
+.sub{color:var(--ink-2);font-size:14px;margin-top:10px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{font-size:12px;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+.head{padding-bottom:28px;border-bottom:1px solid var(--line)}
+section{margin-top:52px}
+h2{font-size:19px;font-weight:600;margin:0;display:flex;align-items:baseline;gap:12px}
+h2 .num{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--accent);letter-spacing:.04em}
+.desc{color:var(--ink-3);font-size:13.5px;margin:6px 0 20px}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pt{border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.pt .en{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.pt .zh{font-size:18px;font-weight:600;margin-top:6px}
+.pt .b{font-size:13px;color:var(--ink-2);margin-top:8px;line-height:1.7}
+.segs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sg{border:1px solid var(--line);border-radius:10px;padding:14px 15px}
+.sg.main{border-top:3px solid var(--accent);background:var(--amber-bg);border-color:var(--amber-bd)}
+.sh{font-size:13.5px;font-weight:600;line-height:1.45}.sh b{font-family:var(--mono);color:var(--accent);margin-right:6px}
+.pr{display:block;font-size:11.5px;font-weight:400;color:var(--ink-3)}
+.sz{font-family:var(--mono);font-size:12px;color:var(--ink);margin-top:8px}
+.sq{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.65}
+.sl{font-size:12px;color:var(--amber-fg);margin-top:8px;font-style:italic}
+.gate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gate .cell{padding:18px 20px;border-right:1px solid var(--line)}
+.gate .cell:last-child{border-right:none}
+.gate .k{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.1em}
+.gate .v{font-size:19px;font-weight:600;margin-top:8px;line-height:1.3}
+.gate .n{font-size:12.5px;color:var(--ink-2);margin-top:8px;line-height:1.6}
+.note{margin-top:14px;font-size:13px;color:var(--ink-2);background:var(--amber-bg);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;line-height:1.7}
+.note b{color:var(--ink);font-weight:600}
+.rings-row{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+.rings{display:flex;justify-content:center;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.rings svg{max-width:100%;height:auto}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.layer{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.layer.core{border-top:3px solid var(--accent)}
+.layer.mid{border-top:3px solid var(--blue-fg)}
+.lh{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
+.d{width:8px;height:8px;border-radius:50%;flex:none}
+.cnt{font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--ink-3);margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.c{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1.6}
+.c.amber{background:var(--amber-bg);border-color:var(--amber-bd);color:var(--amber-fg)}
+.c.amber2{background:var(--bg);border-color:var(--amber-bd);color:var(--amber-fg)}
+.c.blue{background:var(--blue-bg);border-color:var(--blue-bd);color:var(--blue-fg)}
+.c.blue2{background:var(--bg);border-color:var(--blue-bd);color:var(--blue-fg)}
+.c.coral{background:var(--coral-bg);border-color:var(--coral-bd);color:var(--coral-fg)}
+.c.teal{background:var(--teal-bg);border-color:var(--teal-bd);color:var(--teal-fg)}
+.c.violet{background:var(--violet-bg);border-color:var(--violet-bd);color:var(--violet-fg)}
+.c.sand{background:var(--sand-bg);border-color:var(--sand-bd);color:var(--sand-fg)}
+.c.dim{opacity:.55}
+.iline{font-size:13px;color:var(--ink-2);margin-top:12px;line-height:1.7}
+.warn{font-size:13px;color:var(--coral-fg);background:var(--coral-bg);border-radius:6px;padding:9px 12px;margin-top:10px;line-height:1.65}
+.gymsub{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:14px;letter-spacing:.04em}
+.outer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pool{border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+.pool.muted{background:var(--soft)}
+.ph{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.st{font-size:11.5px;color:var(--accent);font-weight:400;margin-left:auto;letter-spacing:.05em;white-space:nowrap}
+.pq{font-size:12.5px;color:var(--ink-2);margin-top:10px;line-height:1.7}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;min-width:1500px;border-collapse:collapse;font-size:13px}
+thead th{text-align:left;font-weight:600;font-size:11.5px;letter-spacing:.04em;color:var(--ink-3);background:var(--soft);padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:13px 14px;border-bottom:1px solid var(--line-2);vertical-align:top;line-height:1.65;color:var(--ink-2);background:var(--bg)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#fafbfb}
+tbody td:first-child{color:var(--ink);font-weight:600;position:sticky;left:0;box-shadow:1px 0 0 var(--line)}
+thead th:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--line)}
+tbody td:nth-child(3){color:var(--ink)}
+.sp{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:4px;margin:0 4px 4px 0;white-space:nowrap;border:1px solid}
+.sp.d1{color:var(--coral-fg);background:var(--coral-bg);border-color:var(--coral-bd)}
+.sp.c1{color:var(--blue-fg);background:var(--blue-bg);border-color:var(--blue-bd)}
+.sp.e1{color:var(--teal-fg);background:var(--teal-bg);border-color:var(--teal-bd)}
+.na{color:var(--ink-3)}
+.tlegend{font-size:12px;color:var(--ink-3);margin-top:12px;line-height:1.8;display:flex;flex-wrap:wrap;gap:4px 18px}
+.tlegend b{font-family:var(--mono);color:var(--ink);font-weight:500;margin-right:4px}
+.cons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.con{border:1px solid var(--blue-bd);background:var(--blue-bg);border-radius:10px;padding:15px 17px}
+.con .t{font-size:13.5px;font-weight:600;color:var(--blue-fg)}
+.con ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--ink-2);line-height:1.75}
+.con li+li{margin-top:2px}
+.edm{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 22px;background:var(--soft)}
+.et{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.et b{font-size:14.5px}.et span{font-size:12.5px;color:var(--ink-3)}
+.eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.ec{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.eh{font-size:13px;font-weight:600}.eh .sp{margin-right:8px}
+.ec p{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.7}
+.neg{margin-top:14px;border:2px solid var(--coral-fg);border-radius:10px;padding:16px 18px;background:var(--coral-bg)}
+.nh{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--coral-fg)}
+.nh .x{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--coral-fg);color:#fff;font-size:12px}
+.nc{margin-left:auto;font-family:var(--mono);font-size:11.5px;font-weight:400}
+.nd{font-size:13px;color:var(--ink-2);margin-top:6px}
+.ng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.nt{font-size:12.5px;font-weight:600;color:var(--coral-fg);margin-top:8px}
+.c.neg1{background:var(--bg);border-color:var(--coral-fg);color:var(--coral-fg);text-decoration:line-through;text-decoration-thickness:1px}
+.limits{border:1px solid var(--coral-bd);background:var(--coral-bg);border-radius:10px;padding:18px 20px;margin-top:18px}
+.limits ol{margin:0;padding-left:20px;color:var(--ink-2);font-size:13px;line-height:1.9}
+.lsbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 14px;font-size:12.5px}
+.sync{color:var(--ink-3)}.sync.ok{color:var(--teal-fg)}.sync.off{color:var(--coral-fg)}
+.lscount{margin-left:auto;font-family:var(--mono);color:var(--ink-2)}
+.lsg{margin-top:18px}.lsg h3{font-size:14.5px;font-weight:600;margin:0 0 8px}
+.lst{min-width:0;font-size:13px}
+.lst td,.lst th{white-space:normal}
+.lst th.ck,.lst td.ck{width:52px;text-align:center;padding-left:6px;padding-right:6px}
+.lst td.ck{position:static;box-shadow:none;background:var(--bg)}
+.lst thead th:first-child{position:static;box-shadow:none}
+.lst td.nm{font-weight:600;color:var(--ink)}
+.lst td.nm a{color:var(--blue-fg);text-decoration:none;border-bottom:1px solid var(--blue-bd)}
+.lst td.f{white-space:nowrap;font-family:var(--mono);font-size:12px}
+.lst input[type=checkbox]{width:18px;height:18px;cursor:pointer;accent-color:var(--teal-fg)}
+.lst input.no{accent-color:var(--coral-fg)}
+.lst tr.do td{background:#f2faf6}.lst tr.skip td{background:#fdf4f3;color:var(--ink-3)}
+.rk{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:4px;border:1px solid;white-space:nowrap}
+.rk.r1{color:var(--teal-fg);background:var(--teal-bg);border-color:var(--teal-bd)}
+.rk.r2{color:var(--blue-fg);background:var(--blue-bg);border-color:var(--blue-bd)}
+.rk.r3{color:var(--sand-fg);background:var(--sand-bg);border-color:var(--sand-bd)}
+.rk.r4{color:var(--coral-fg);background:var(--coral-bg);border-color:var(--coral-bd)}
+@media(max-width:700px){.lst .dcol{display:none}}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:960px){
+  .cons{grid-template-columns:minmax(0,1fr)}
+  .gate{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gate .cell:nth-child(2){border-right:none}
+  .gate .cell:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .rings-row,.outer,.pts{grid-template-columns:minmax(0,1fr)}
+  .segs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eg,.ng{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:36px 56px}
+  .gate,.segs{grid-template-columns:minmax(0,1fr)}
+  .gate .cell{border-right:none;border-bottom:1px solid var(--line)}
+  .gate .cell:last-child{border-bottom:none}
+}
+</style>
+
+<div class="wrap">
+
+<header class="head">
+  <p class="eyebrow">MERACH P19 · 美国站</p>
+  <h1>P19 人群标签图谱</h1>
+  <p class="sub">10–65 lb 可调哑铃 · 美国居家力量训练人群（P1a 主攻，P5、P3、P4、P1b 兼顾）· 售价 $799（预售至 3/2，3/3 正式发售；前 300 单 $699 + 赠 P20，至 3/31）</p>
+  <div class="meta">
+    <span><a href="imc.html" style="color:var(--blue-fg)">← 返回整合营销方案</a></span>
+    <span>用途：达人选题 / PR 议题 / 官媒与 Reddit 内容 / EDM 主题</span>
+    <span>不用于广告投放设置；标签名称参考 Meta 与 Google 兴趣分类</span>
+    <span>分层依据：离“买一副可调哑铃”这个决策有多近</span>
+    <span>67 个标签 · 5 个细分人群 · 8 类人群池 · 渠道 达人 / PR / 社交媒体 / Reddit / EDM &amp; SMS</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="num">01</span>P19 三个支柱</h2>
+  <p class="desc">每个标签组只主打 1–2 个，见第 05 节表格的“主打支柱”列。</p>
+  <div class="pts">
+    <div class="pt">
+      <div class="en">Durable</div>
+      <div class="zh">耐摔</div>
+      <p class="b">方管侧框加三颗螺丝三点锁固，配重片锁得住。65 lb 满载、多角度，从 1 米落到橡胶地面 150 次，整机完好、功能正常。</p>
+    </div>
+    <div class="pt">
+      <div class="en">Crafted</div>
+      <div class="zh">质感</div>
+      <p class="b">承力部分全金属。42CrMo 热处理调节杆，关键尺寸 CNC 精加工到 0.05–0.1 mm，镍 + 镍 + 铬三层电镀，全身亮银。</p>
+    </div>
+    <div class="pt">
+      <div class="en">Easy</div>
+      <div class="zh">顺手</div>
+      <p class="b">放回底座单手一推换重。圆形配重，重心像传统哑铃，放下不响。5 lb 一档，左右重量偏差 ±1.5% 以内，单只约 13 英寸。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>人群构成</h2>
+  <p class="desc">P19 在美国打五个细分人群。P1a 是主攻，其余四个按各自的阶段和渠道兼顾。德国 P2 因欧洲暂时限制，不在本图谱。规模为户数估算。</p>
+  <div class="segs">
+    <div class="sg main"><div class="sh"><b>P1a</b>中高收入居家健身<span class="pr">主攻</span></div><p class="sz">约 1,000 万户</p><p class="sq">35+、房主、车库已布置；在意质感、耐用和顺手，会拿 P19 和 REP 比。</p><p class="sl">Your home gym deserves better steel.</p></div>
+    <div class="sg"><div class="sh"><b>P5</b>Bowflex 等替换用户<span class="pr">次要 · C3 重点</span></div><p class="sz">上限约 370 万户</p><p class="sq">用过旋钮式，担心卡顿、锁不住、配重片脱落，想换一副可靠的。</p><p class="sl">Locks tight. No sag.</p></div>
+    <div class="sg"><div class="sh"><b>P3</b>城市小户型训练者<span class="pr">次要</span></div><p class="sz">上限约 1,400 万户</p><p class="sq">租房或小户型，客厅就是训练区；看尺寸、收纳和噪音。</p><p class="sl">One pair. Every weight.</p></div>
+    <div class="sg"><div class="sh"><b>P4</b>女性与入门力量训练者<span class="pr">增长型</span></div><p class="sz">待估 · 女性用户约 35%</p><p class="sq">想从轻重量开始练力量，嫌档位跨度大、起步重量高。</p><p class="sl">Start light. Go further.</p></div>
+    <div class="sg"><div class="sh"><b>P1b</b>增肌训练者<span class="pr">只做训练内容</span></div><p class="sz">待估</p><p class="sq">65 lb 对他们的大重量动作不够；只用递减组等训练场景覆盖，不主投。</p><p class="sl">Drop the weight, not the set.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>人群门槛</h2>
+  <p class="desc">P19 人群的共同条件。主攻 P1a 四条都满足，其余人群在注释里说明放宽的地方。</p>
+  <div class="gate">
+    <div class="cell">
+      <div class="k">HOUSEHOLD INCOME</div>
+      <div class="v">&gt; $100K</div>
+      <div class="n">约占美国四成家庭。一副 $799，是常见旋钮式的两倍左右。P3、P4 可以放宽，但内容调性仍按这个价位写。</div>
+    </div>
+    <div class="cell">
+      <div class="k">HOUSING</div>
+      <div class="v">有固定的训练位置</div>
+      <div class="n">主攻是房主的车库、地下室或空房间（P1a）。租房小户型（P3）放在客厅或卧室，内容要讲长度、收纳和安静。</div>
+    </div>
+    <div class="cell">
+      <div class="k">DEMOGRAPHIC</div>
+      <div class="v">25–64 岁 · 男性为主</div>
+      <div class="n">P1a 为 35–64 岁；P3、P1b 约 25–45 岁。女性用户约占 35%，入门人群为 P4。</div>
+    </div>
+    <div class="cell">
+      <div class="k">BEHAVIOR</div>
+      <div class="v">在家练力量 · 单只 65 lb 以内够用</div>
+      <div class="n">健身房是课堂，家里是作业，两者互补。追求大重量的增肌人群（P1b）只用训练场景内容覆盖。</div>
+    </div>
+  </div>
+  <div class="note"><b>HHI 怎么用：</b>平台上没有可靠的收入标签，所以 HHI &gt; $100K 是用来筛的：筛达人（看粉丝收入和住房结构）、筛媒体（垂类测评站、高端生活方式）、筛调性（不讲便宜、不讲折扣力度、不碰学生党）。执行上靠 Equinox、Life Time、Peloton、Home improvement 这类标签间接覆盖。</div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>三层圈层 · 67 个标签</h2>
+  <p class="desc">内层：他在比哪几副可调哑铃。中层：他怎么练、在哪里练、用什么记录。外层：他的家、车、家庭和生活。</p>
+
+  <div class="rings-row">
+    <div class="rings">
+      <svg viewBox="0 0 292 292" width="276" height="276" role="img" font-family="IBM Plex Sans,PingFang SC,system-ui,sans-serif">
+        <title>P19 人群标签三层圈层结构</title>
+        <desc>另有 9 个排除标签不计入。核心层 9 个比价品牌，邻接层 10 个训练行为、6 个商健品牌和 6 个居家健身与健康设备，外圈层 36 个生活方式标签。</desc>
+        <circle cx="146" cy="150" r="132" fill="#f3f3f2" stroke="#cfd0ce" stroke-width="1"/>
+        <circle cx="146" cy="150" r="94" fill="#ebf3fb" stroke="#b5cfe8" stroke-width="1"/>
+        <circle cx="146" cy="150" r="56" fill="#fdf3e3" stroke="#e6bf7f" stroke-width="1"/>
+        <text x="146" y="37" text-anchor="middle" font-size="11.5" fill="#55595e" dominant-baseline="central">外圈 · 36</text>
+        <text x="146" y="75" text-anchor="middle" font-size="11.5" fill="#1f5a8a" dominant-baseline="central">邻接 · 22</text>
+        <text x="146" y="141" text-anchor="middle" font-size="13" font-weight="600" fill="#8f5300" dominant-baseline="central">核心</text>
+        <text x="146" y="160" text-anchor="middle" font-size="11.5" fill="#8f5300" dominant-baseline="central">9 品牌</text>
+        <circle cx="252" cy="72" r="2.2" fill="#a9abaa"/><circle cx="268" cy="140" r="2.2" fill="#a9abaa"/>
+        <circle cx="240" cy="228" r="2.2" fill="#a9abaa"/><circle cx="52" cy="78" r="2.2" fill="#a9abaa"/>
+        <circle cx="36" cy="182" r="2.2" fill="#a9abaa"/><circle cx="104" cy="262" r="2.2" fill="#a9abaa"/>
+      </svg>
+    </div>
+
+    <div class="stack">
+      <div class="layer core">
+        <div class="lh"><span class="d" style="background:var(--accent)"></span>核心层 · 比价品牌<span class="cnt">9 个</span></div>
+        <div class="chips">
+          <span class="c amber">REP Fitness</span><span class="c amber">NÜOBELL</span><span class="c amber">Snode</span><span class="c amber">Ironmaster</span>
+          <span class="c amber2">Bowflex</span><span class="c amber2">PowerBlock</span><span class="c amber2">NordicTrack</span><span class="c amber2">Core Home Fitness</span><span class="c amber2">Nike Strength</span>
+        </div>
+        <p class="iline">实色是高端对标（$600–900，P1a 正在比做工和耐摔）；描边是替换对象（多为旋钮式或塑料件较多，P5 在找升级）。他已经知道可调哑铃怎么用，内容不用从“什么是可调哑铃”讲起，直接讲锁固、跌落条件、换重方式和电镀。</p>
+        <p class="warn">REP 有楼顶跌落营销，Snode 承诺 32 英寸可摔。P19 对外只讲自己的测试条件（65 lb 满载、1 米、橡胶地面、150 次）。对外不点名竞品、不提召回；KOL 可以自己做横评，结论来自 KOL 实测，品牌不提供对比话术。</p>
+      </div>
+
+      <div class="layer mid">
+        <div class="lh"><span class="d" style="background:var(--blue-fg)"></span>邻接层 · 训练行为、商健品牌、居家健身与健康设备<span class="cnt">22 个</span></div>
+        <div class="chips">
+          <span class="c blue">Strength training</span><span class="c blue">Weight training</span><span class="c blue">Home gym</span><span class="c blue">Garage gym</span><span class="c blue">Dumbbell workouts</span>
+          <span class="c blue2">Functional training</span><span class="c blue2">Kettlebell training</span><span class="c blue2">HIIT</span><span class="c blue2">Physical fitness</span><span class="c blue2 dim">Bodybuilding</span>
+        </div>
+        <p class="gymsub">商健品牌</p>
+        <div class="chips">
+          <span class="c sand">Equinox</span><span class="c sand">Life Time</span><span class="c sand">Orangetheory</span><span class="c sand">F45 Training</span><span class="c sand">Crunch Fitness</span><span class="c sand dim">Planet Fitness</span>
+        </div>
+        <p class="gymsub">居家健身与健康设备</p>
+        <div class="chips">
+          <span class="c teal">Peloton</span><span class="c teal">Tonal</span><span class="c teal">Concept2</span><span class="c teal">Whoop</span><span class="c teal">Oura</span><span class="c teal">Garmin</span>
+        </div>
+        <p class="iline">Bodybuilding 淡色，只对应 P1b 的训练场景内容。P1a 不一定退了健身房：健身房是“课堂”，家里是“作业”。Equinox、Life Time 收入高、在家补练；Orangetheory、F45 习惯按月付费上课；Planet Fitness 多是新手，低优先。Peloton、Tonal 用户已经为居家器材付过高价，Whoop、Oura 用户习惯看数据。几类人分开写内容。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="outer">
+    <div class="pool">
+      <div class="ph"><span class="d" style="background:var(--accent)"></span>A · 居家空间 / 房主<span class="st">★★★</span></div>
+      <div class="chips"><span class="c amber">Home improvement</span><span class="c amber">Garage organization</span><span class="c amber">Do it yourself (DIY)</span><span class="c amber">Woodworking</span><span class="c amber2">Interior design</span><span class="c amber2">Home and garden</span></div>
+      <p class="pq">车库、地下室已经布置好或正在改。P19 加 P20 哑铃架会被当成空间的一部分，亮银电镀在这里最上镜。</p>
+    </div>
+    <div class="pool">
+      <div class="ph"><span class="d" style="background:var(--coral-fg)"></span>B · 汽车与机械<span class="st">★★★</span></div>
+      <div class="chips"><span class="c coral">Auto detailing</span><span class="c coral">Car restoration</span><span class="c coral">Pickup trucks</span><span class="c coral">Motorsports</span><span class="c coral">Machining</span></div>
+      <p class="pq">懂材料和加工，看到 42CrMo、CNC、电镀会停下来。“按汽车零部件工艺标准制造”在这群人里最容易被理解。</p>
+    </div>
+    <div class="pool">
+      <div class="ph"><span class="d" style="background:var(--teal-fg)"></span>C · 家庭<span class="st">★★☆</span></div>
+      <div class="chips"><span class="c teal">Parenting</span><span class="c teal">Fatherhood</span><span class="c teal">Family</span></div>
+      <p class="pq">训练时间被孩子切碎，多是孩子睡了才有自己的 20 分钟。Father’s Day 是送礼节点。</p>
+    </div>
+    <div class="pool">
+      <div class="ph"><span class="d" style="background:var(--violet-fg)"></span>D · 健康长寿 / 内容消费<span class="st">★★☆</span></div>
+      <div class="chips"><span class="c violet">Healthy aging</span><span class="c violet">Longevity</span><span class="c violet">Huberman Lab</span><span class="c violet">Peter Attia</span><span class="c violet">Men's Health</span></div>
+      <p class="pq">40 岁以后把力量训练当长期投资，知道要练，缺在家每天能执行的方案。</p>
+    </div>
+    <div class="pool">
+      <div class="ph"><span class="d" style="background:#9a6a2a"></span>E · 质感消费<span class="st">★★☆</span></div>
+      <div class="chips"><span class="c amber">Watches</span><span class="c amber">Everyday carry</span><span class="c amber2">YETI</span><span class="c amber2">Traeger</span><span class="c amber2">Grilling</span></div>
+      <p class="pq">愿意为“买一次用很久”付溢价，认做工、认材质。和 P19 的价位与质感支柱对得上。</p>
+    </div>
+    <div class="pool">
+      <div class="ph"><span class="d" style="background:var(--blue-fg)"></span>F · 专项运动<span class="st">★☆☆</span></div>
+      <div class="chips"><span class="c blue">Golf</span><span class="c blue">Pickleball</span><span class="c blue">Skiing</span><span class="c blue2 dim">Hiking</span></div>
+      <p class="pq">只留 35+ 人群里需要补力量的项目：高尔夫和匹克球担心年龄退化，滑雪开季前要补体能。选题按季节排。</p>
+    </div>
+    <div class="pool">
+      <div class="ph"><span class="d" style="background:var(--sand-fg)"></span>H · 小户型生活（P3）<span class="st">★★☆</span></div>
+      <div class="chips"><span class="c sand">Apartment living</span><span class="c sand">Small space living</span><span class="c sand">Minimalism</span><span class="c sand">Renting</span></div>
+      <p class="pq">客厅就是训练区。看单只约 13 英寸能不能收进柜子或床底，换重和放下会不会吵到邻居。</p>
+    </div>
+    <div class="pool">
+      <div class="ph"><span class="d" style="background:var(--teal-fg)"></span>I · 女性入门力量（P4）<span class="st">★★☆</span></div>
+      <div class="chips"><span class="c teal">Pilates</span><span class="c teal">Yoga</span><span class="c teal">Barre</span><span class="c teal">Women's health</span></div>
+      <p class="pq">已经在练普拉提、瑜伽，想加力量训练。从 10 lb 起步、5 lb 一档往上加；2.5 lb 微调片后续单独购买。</p>
+    </div>
+    <div class="pool muted" style="grid-column:1/-1">
+      <div class="ph"><span class="d" style="background:var(--sand-fg)"></span>G · 只借势，不计入人群<span class="st">—</span></div>
+      <div class="chips"><span class="c sand dim">NFL</span><span class="c sand dim">College football</span><span class="c sand dim">MLB</span><span class="c sand dim">PGA Tour</span></div>
+      <p class="pq">看比赛不代表自己练。不用来定义人群，只用来找内容时间点，比如 Super Bowl 前、Masters 周。</p>
+    </div>
+  </div>
+<div class="neg">
+    <div class="nh"><span class="x">✕</span>Negative · 排除标签<span class="nc">不计入 67 个标签</span></div>
+    <p class="nd">命中这些标签的人不是 P19 的目标人群：选达人、选媒体、写内容时主动避开。</p>
+    <div class="ng">
+      <div><div class="nt">大重量力量（65 lb 不够用）</div><div class="chips"><span class="c neg1">Powerlifting</span><span class="c neg1">Olympic weightlifting</span><span class="c neg1">Strongman</span><span class="c neg1">Bodybuilding competitions</span></div></div>
+      <div><div class="nt">价格敏感（调性不符）</div><div class="chips"><span class="c neg1">Budget fitness equipment</span><span class="c neg1">Coupons &amp; deals</span><span class="c neg1">Used gym equipment</span></div></div>
+      <div><div class="nt">人群不符</div><div class="chips"><span class="c neg1">College students</span><span class="c neg1">Dorm living</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">05</span>标签 → 内容 → 渠道</h2>
+  <p class="desc">先看五个渠道的执行注意点，再看表格。表格一行一个标签组，可以横向滑动，第一列固定。</p>
+
+  <div class="cons">
+    <div class="con">
+      <div class="t">达人：一个一个找</div>
+      <ul>
+        <li>按表格每一行去找，找不到就先空着。建联前确认：家里有没有固定训练位置；是否已有可调哑铃（有的话拍“替换”）。</li>
+        <li>样机 50 对 P19 + 50 个 P20，约 1/15 到美国后寄出：T1 15–18 对、T2 3–5 对、备用 5 对、后续约 20 对。T1 中 3–5 人 1 月底发第一印象（预售期），其余在 3/3 正式发售前后发完整测评。</li>
+        <li>必拍 5 个镜头：满载跌落、单只称重、一推换重、13 英寸长度对比、电镀特写。</li>
+        <li>跌落只复现 1 米落橡胶地面，不做楼顶等高空抛摔。FTC 披露；合同写进素材授权。</li>
+      </ul>
+    </div>
+    <div class="con">
+      <div class="t">PR：付费媒体，只做垂类</div>
+      <ul>
+        <li>C1 不发通稿，改为付费文章和推荐位，预售开放同步上线。</li>
+        <li>只做 home gym 垂类测评站与媒体（GGR、BarBend 类）；测评评分在 C2 开售后上线。</li>
+        <li>送测包带测试报告摘要和 FAQ；数值只用工厂确认的实测值。</li>
+        <li>标“暂不做”的行，议题先留着，等有预算再说。</li>
+      </ul>
+    </div>
+    <div class="con">
+      <div class="t">社交媒体：官媒 IG / TikTok / YouTube / Facebook</div>
+      <ul>
+        <li>每周固定更新；评论区 48 小时内回复。</li>
+        <li>跌落画面铺地胶、在正常训练中放下，不出现高空抛摔这类引导用户故意摔的画面；5 米演示只放我们自己拍的版本。</li>
+        <li>按亮银实物拍，不用 AI 生成图；侧框不进主视觉。</li>
+        <li>不点名竞品，不提召回，不讲每磅价格。</li>
+      </ul>
+    </div>
+    <div class="con">
+      <div class="t">Reddit：只做两个 sub</div>
+      <ul>
+        <li>只做 r/homegym 和 r/GarageGym，以回答为主，不发广告式帖子。</li>
+        <li>品牌身份发言，注明 “I work at MERACH”；C1 先更正此前 “totally stainless steel” 的回帖。</li>
+        <li>只讲 P19 自身参数和测试条件；被问 65 lb 够不够时正面回答，不和耐摔挂钩。</li>
+        <li>其他 sub（r/fitness30plus、r/daddit 等）先不做。</li>
+      </ul>
+    </div>
+      <div class="con">
+      <div class="t">EDM &amp; SMS：按 Campaign 和 Flow 分，不按标签分</div>
+      <ul>
+        <li>Campaign：一次性群发，跟着阶段走。预售开放、P20 剩余数量、3/31 优惠截止、2/12 开售、C3 Trade Up 开始与截止、Father’s Day、BFCM。</li>
+        <li>Flow：自动序列，按行为触发，一次搭好全年运行。留邮箱 → 欢迎序列；浏览或加购未下单 → 召回；下单 → 发货与使用引导；收货 → 邀评与 UGC；C3 下单 → 14 天内提交照片提醒；长期未打开 → 沉默唤醒。</li>
+        <li>SMS：只发 Campaign 中的时效节点和发货、到货通知，不发教育内容。</li>
+        <li>表格 EDM 列写的是：这类人进了列表后，主题放在哪个 Campaign 或哪一封 Flow 邮件里。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tw">
+  <table>
+  <thead><tr>
+  <th style="width:11%">标签组</th>
+  <th style="width:5%">人群</th>
+  <th style="width:10%">这群人是谁</th>
+  <th style="width:13%">内容母题</th>
+  <th style="width:8%">主打支柱</th>
+  <th style="width:12%">达人（谁来拍）</th>
+  <th style="width:12%">PR（垂类付费）</th>
+  <th style="width:11%">社交媒体</th>
+  <th style="width:11%">Reddit</th>
+  <th style="width:12%">EDM &amp; SMS（Campaign / Flow）</th>
+  </tr></thead>
+  <tbody>
+  <tr><td>REP · NÜOBELL · Snode · Ironmaster</td><td>P1a</td><td>正在比高端可调哑铃，需要决策依据</td><td>KOL 自建测试条件横评：换重、跌落、称重、电镀</td><td><span class="sp d1">耐摔</span><span class="sp c1">质感</span><span class="sp e1">顺手</span></td><td>T1 测评号（GGR、BarBend 风格）</td><td>测评站付费推荐位（主推）</td><td>参数图卡，只放 P19 自己的数据</td><td>r/homegym：主战场，品牌身份答疑</td><td>Flow：浏览未下单召回，附参数对比卡；SMS：预售开放与剩余数量</td></tr>
+    <tr><td>Bowflex · PowerBlock · NordicTrack · Core Home Fitness</td><td>P5</td><td>用过旋钮式，被卡顿、锁不住困扰</td><td>锁得住，摔得起：1 米 150 次跌落复现</td><td><span class="sp d1">耐摔</span><span class="sp e1">顺手</span></td><td>T1 跌落复现；T3 对 5 米跌落视频做反应</td><td>锁紧结构为什么重要（付费文章）</td><td>跌落系列 Reel、锁固特写</td><td>r/homegym：找替代品的帖子只讲结构与测试条件</td><td>Campaign：C3 Trade Up 开始与截止；Flow：下单后 14 天内提交照片提醒</td></tr>
+    <tr><td>Equinox · Life Time</td><td>P1a</td><td>收入高，健身房之外在家补练</td><td>健身房是课堂，家里是作业：在家 20 分钟补练</td><td><span class="sp c1">质感</span><span class="sp e1">顺手</span></td><td>T1 综合健身号（35+）</td><td class="na">暂不做</td><td>居家空间 Carousel，不放价格</td><td>r/homegym：只答疑</td><td>Flow：欢迎序列第 2 封，讲做工与质保，不讲折扣</td></tr>
+    <tr><td>Orangetheory · F45</td><td>P1a</td><td>习惯按月付费上课</td><td>按月课程费 × 月数 ≈ 一副用十年的哑铃</td><td><span class="sp d1">耐摔</span></td><td>T1 中腰部 + T4 Power Users</td><td class="na">暂不做</td><td>算账图卡</td><td>r/homegym：只答疑，不推销</td><td>Campaign：新年季算账邮件</td></tr>
+    <tr><td>Peloton · Tonal · Whoop · Oura</td><td>P1a</td><td>已为居家器材和健康数据付过高价</td><td>左右一致、5 lb 一档：把哑铃加进你的训练记录</td><td><span class="sp e1">顺手</span></td><td>T1 数据型健身号</td><td class="na">暂不做</td><td>训练数据叠加 Reel、单只称重</td><td class="na">不做</td><td>Flow：下单后 4 周哑铃训练计划</td></tr>
+    <tr><td>Home improvement · Garage organization · DIY</td><td>P1a</td><td>正在布置车库或地下室</td><td>一副替代整排：车库改造前后</td><td><span class="sp c1">质感</span><span class="sp e1">顺手</span></td><td>T2 车库改造 / DIY 号</td><td class="na">暂不做</td><td>改造 timelapse，P19 + P20 同框</td><td>r/GarageGym：改造全过程帖</td><td>Campaign：C1 预售开放，附车库布置指南与 P20 哑铃架</td></tr>
+    <tr><td>Auto detailing · Car restoration · Machining</td><td>P1a</td><td>懂材料和加工</td><td>Machined like a car part：42CrMo、CNC、三层电镀</td><td><span class="sp c1">质感</span><span class="sp d1">耐摔</span></td><td>T2 汽车养护 / 改装号；T3 转发工厂短片</td><td class="na">暂不做</td><td>车间微距、电镀层特写</td><td>r/homegym：答材料与结构问题，机构只写 patent-pending</td><td>Flow：欢迎序列第 1 封，How it’s made 工厂短片</td></tr>
+    <tr><td>Healthy aging · Huberman · Attia · Men's Health</td><td>P1a</td><td>40 岁以后，知道要练，缺方案</td><td>每天用，用十年：在家能执行的方案</td><td><span class="sp e1">顺手</span><span class="sp d1">耐摔</span></td><td>T1 长内容 / 播客型创作者</td><td class="na">暂不做</td><td>口播切片</td><td class="na">不做</td><td>Campaign：新年季长文 newsletter 与训练计划</td></tr>
+    <tr><td>Parenting · Fatherhood</td><td>P1a</td><td>孩子睡了才有自己的时间</td><td>孩子睡着后的 20 分钟</td><td><span class="sp e1">顺手</span></td><td>T4 爸爸 / 家庭号</td><td class="na">暂不做</td><td>父子同框静图，少文字</td><td>r/homegym：晚上一个人练的真实分享</td><td>Campaign：Father’s Day 礼品（C3）</td></tr>
+    <tr><td>Watches · EDC · YETI · Traeger</td><td>P1a</td><td>愿意为做工付溢价</td><td>买一次，用很久</td><td><span class="sp c1">质感</span></td><td>T2 装备 / 生活方式号</td><td class="na">暂不做</td><td>产品静物特写</td><td class="na">不做</td><td>Campaign：BFCM 礼品季（C4）</td></tr>
+    <tr><td>Golf · Pickleball · Skiing</td><td>P1a</td><td>有赛季，担心年龄退化</td><td>开季前 8 周力量</td><td><span class="sp e1">顺手</span></td><td>T3 专项运动号</td><td class="na">暂不做</td><td>赛季倒计时 Reel</td><td>r/homegym：专项训练计划帖</td><td>Campaign：按季节（10 月雪季 / 3 月球季）</td></tr>
+    <tr><td>Apartment living · Small space living · Minimalism</td><td>P3</td><td>租房或小户型，客厅就是训练区</td><td>一副替代整排：约 13 英寸，收进柜子或床底</td><td><span class="sp e1">顺手</span></td><td>T2 小户型 / 家居号</td><td class="na">暂不做</td><td>收纳对比、一副与整排哑铃的占地对比</td><td>r/homegym：小空间搭建答疑</td><td>Flow：欢迎序列中的小空间训练计划</td></tr>
+  <tr><td>Pilates · Yoga · Barre · Women's health</td><td>P4</td><td>想从轻重量开始练力量</td><td>从 10 lb 开始，5 lb 一档往上加</td><td><span class="sp e1">顺手</span></td><td>T1 女性力量入门号</td><td class="na">暂不做</td><td>入门动作 Reel，展示 10–25 lb 区间</td><td class="na">不做</td><td>Flow：下单后新手 4 周计划</td></tr>
+  <tr><td>Bodybuilding · Weight training</td><td>P1b</td><td>增肌训练者，只做训练场景</td><td>Drop the weight, not the set：推肩、侧平举、弯举递减组</td><td><span class="sp e1">顺手</span></td><td>T1 训练内容号（避开以大重量为卖点的博主）</td><td class="na">暂不做</td><td>Drop Set 训练 Reel</td><td>r/homegym：只答疑，不讲 65 lb 够用</td><td class="na">不单独做</td></tr>
+  </tbody>
+  </table>
+  </div>
+  <div class="tlegend">
+    <span><b>T1</b>测评 / 综合健身</span>
+    <span><b>T2</b>车库改造 / 汽车 / 生活方式</span>
+    <span><b>T3</b>头部反应 / 专项运动</span>
+    <span><b>T4</b>Power Users / 家庭号</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>使用边界</h2>
+  <div class="limits">
+    <ol>
+      <li>标签描述的是社群，不用来描述单个用户；也不作为广告投放设置。</li>
+      <li>NFL、College football、MLB、PGA Tour 只用来找内容时间点，不定义人群。</li>
+      <li>竞品对比必须有实测数据；对外不点名竞品、不提召回，品牌方不出对比话术。</li>
+      <li>HHI &gt; $100K 靠选达人和选媒体间接覆盖，不用单个标签去锁。</li>
+      <li>P1b 只做训练场景内容（递减组限推肩、侧平举、弯举），不主投，不对他们讲 65 lb 够用；Powerlifting、Olympic weightlifting 不在本图谱。</li>
+      <li>本图谱只覆盖美国；德国 P2 因欧洲暂时限制，另做。</li>
+      <li>对外用语按产品营销方案：说 all metal，不说 stainless；跌落只讲“65 lb 满载、1 米、橡胶地面、150 次”，不引导用户故意摔。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="list">
+  <h2><span class="num">07</span>达人与 PR 名单</h2>
+  <p class="desc">按图谱的人群和渠道整理，点名称直接跳转。每行勾“做”或“不做”，团队成员看到的是同一份结果；两个都不勾即为未定。“建议”列是初步判断，以勾选为准。</p>
+  <div class="lsbar"><span id="lsSync" class="sync">正在连接共享勾选…</span><span class="lscount" id="lsCount"></span></div>
+  <div id="lsGroups"></div>
+  <p class="desc" style="margin-top:14px">来源：<a href="https://homegymcon.com/media-partners/">HomeGymCon 官方参展创作者名单</a>（2027 届，57 位）；粉丝数来自 <a href="https://www.gymgearfinder.com/creators/">Gym Gear Finder 创作者统计</a>，为 YouTube、Instagram、TikTok 合计。建联前逐个核实最新数据与受众是否符合第 03 节门槛。部分链接为 YouTube 搜索结果，需人工确认官方账号。</p>
+</section>
+
+<footer>
+  <span>MERACH P19 · 人群标签图谱 v5 · 2026-12-02</span>
+  <span>© Cristobal Du Peiming (杜沛明) — All Rights Reserved / 知识产权所有</span>
+</footer>
+
+<script id="lsData" type="application/json">[{"id": "ggr", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "Garage Gym Reviews（Coop）", "u": "https://www.garagegymreviews.com", "f": "约 97 万", "d": "居家健身测评头号账号；有付费联名与背书合作", "r": "建议"}, {"id": "shreddeddad", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "Shredded Dad", "u": "https://shreddeddad.com", "f": "约 14 万", "d": "车库测评号，爸爸人设；测过 NÜOBELL、Core Home Fitness", "r": "建议"}, {"id": "alanthrall", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "Alan Thrall", "u": "https://www.youtube.com/results?search_query=Alan+Thrall", "f": "—", "d": "力量教练，对器材直来直去；适合耐摔实测", "r": "建议"}, {"id": "gymcrafter", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "GymCrafter（Tim Steward）", "u": "https://gymcrafter.com", "f": "约 1 万", "d": "帮普通人搭车库健身房；HGC 参展", "r": "建议"}, {"id": "glucks", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "Gluck’s Gym", "u": "https://www.youtube.com/@GlucksGym", "f": "约 11 万", "d": "器材测评；HGC 参展", "r": "建议"}, {"id": "nofate", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "NoFate247", "u": "https://www.youtube.com/@nofate247", "f": "约 3.3 万", "d": "器材测评，每年做 HGC 回顾；HGC 参展", "r": "建议"}, {"id": "kurtlocker", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "The Kurt Locker", "u": "https://www.youtube.com/@TheKurtlocker", "f": "约 1.5 万", "d": "圈内资深测评人；HGC 参展", "r": "建议"}, {"id": "strengthsteel", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "Strength and Steel Reviews", "u": "https://www.youtube.com/@strengthandsteelreviews", "f": "约 1.6 万", "d": "2025 年新起测评号；HGC 参展", "r": "建议"}, {"id": "ggl", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "Garage Gym Lab（Adam Hensley）", "u": "https://www.youtube.com/results?search_query=Garage+Gym+Lab", "f": "约 14 万", "d": "细致、口碑诚实的器材测评", "r": "建议"}, {"id": "basementbrandon", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "Basement Brandon", "u": "https://www.youtube.com/results?search_query=Basement+Brandon", "f": "约 29 万", "d": "体量最大的独立居家健身号之一", "r": "备选"}, {"id": "stevierichards", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "Stevie Richards", "u": "https://www.youtube.com/results?search_query=Stevie+Richards+home+gym", "f": "约 14 万", "d": "居家健身号", "r": "备选"}, {"id": "mattrosenman", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "Matt Rosenman", "u": "https://www.youtube.com/results?search_query=Matt+Rosenman", "f": "约 17 万", "d": "居家健身相关 YouTube 号", "r": "备选"}, {"id": "junglegym", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "Jungle Gym Reviews", "u": "https://www.youtube.com/@thejunglegymreviews", "f": "约 0.8 万", "d": "器材测评小号；HGC 参展", "r": "备选"}, {"id": "gearmashers", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "Gear Mashers", "u": "https://www.youtube.com/@GearMashers", "f": "约 0.6 万", "d": "器材测评小号；HGC 参展", "r": "备选"}, {"id": "bargym", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "The Bar Gym Reviews", "u": "https://www.youtube.com/@thebar-gym-reviews", "f": "约 0.2 万", "d": "器材测评小号；HGC 参展", "r": "备选"}, {"id": "forster", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "Forster Fitness & Reviews", "u": "https://www.youtube.com/@ForsterFitnessReviews", "f": "—", "d": "器材测评；HGC 参展", "r": "备选"}, {"id": "rambles", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "Reviews To Rambles", "u": "https://www.youtube.com/@reviewstorambles", "f": "—", "d": "器材测评；HGC 参展", "r": "备选"}, {"id": "bardsley", "g": "达人 · 测评（T1，P1a 高端对标 / P5 替换升级）", "n": "Nick Bardsley（Lift Lab Reviews）", "u": "https://www.youtube.com/@NickBardsley", "f": "—", "d": "器材测评；HGC 参展", "r": "备选"}, {"id": "gge", "g": "达人 · 车库打造 / DIY（T2）", "n": "Garage Gym Experiment（Jake）", "u": "https://garagegymexperiment.com", "f": "约 19.5 万", "d": "HomeGymCon 主办方，建联整个圈子的入口", "r": "建议"}, {"id": "ggl_life", "g": "达人 · 车库打造 / DIY（T2）", "n": "Garage Gym Life", "u": "https://www.youtube.com/@GarageGymLifeMedia", "f": "约 8.8 万", "d": "车库健身生活方式；HGC 参展", "r": "建议"}, {"id": "dbl", "g": "达人 · 车库打造 / DIY（T2）", "n": "Design. Build. Lift.", "u": "https://www.youtube.com/@DesignBuildlift", "f": "约 2 万", "d": "设计与搭建车库健身房；HGC 参展", "r": "建议"}, {"id": "lukes", "g": "达人 · 车库打造 / DIY（T2）", "n": "Luke’s Garage Gym", "u": "https://www.youtube.com/@LukesGarageGym", "f": "约 1.6 万", "d": "车库健身号；HGC 参展", "r": "建议"}, {"id": "kaizen", "g": "达人 · 车库打造 / DIY（T2）", "n": "Kaizen DIY Gym（Kyle）", "u": "https://www.youtube.com/channel/UCFGCfbYPyFpITa0mbwbTmhA", "f": "—", "d": "自己动手做器材；居家健身播客主持", "r": "建议"}, {"id": "pendergraph", "g": "达人 · 车库打造 / DIY（T2）", "n": "Matt Pendergraph", "u": "https://www.youtube.com/@MattPendergraph", "f": "约 3.9 万", "d": "居家健身播客主持；HGC 参展", "r": "备选"}, {"id": "kingofgym", "g": "达人 · 车库打造 / DIY（T2）", "n": "King of the Gym", "u": "https://www.youtube.com/@king_of_the_gym", "f": "约 1.4 万", "d": "Instagram 为主；HGC 参展", "r": "备选"}, {"id": "fixthis", "g": "达人 · 车库打造 / DIY（T2）", "n": "Fix This Build That（Brad Rodriguez）", "u": "https://www.youtube.com/results?search_query=Fix+This+Build+That", "f": "100 万+", "d": "木工与 maker；可谈“车库木作区 + 训练区”", "r": "备选"}, {"id": "diycreators", "g": "达人 · 车库打造 / DIY（T2）", "n": "DIY Creators", "u": "https://www.youtube.com/results?search_query=DIY+Creators+power+rack", "f": "—", "d": "做过木制 power rack 并出售图纸", "r": "备选"}, {"id": "homemademodern", "g": "达人 · 车库打造 / DIY（T2）", "n": "HomeMadeModern", "u": "https://www.youtube.com/results?search_query=HomeMadeModern+home+gym+box", "f": "—", "d": "小户型训练收纳箱；也对应 P3", "r": "备选"}, {"id": "carps", "g": "达人 · 车库打造 / DIY（T2）", "n": "Carp’s Gym", "u": "https://www.youtube.com/@carps_gym", "f": "约 0.5 万", "d": "车库健身小号；HGC 参展", "r": "备选"}, {"id": "mwpig", "g": "达人 · 车库打造 / DIY（T2）", "n": "Man Who Parks In Gym", "u": "https://www.youtube.com/@mwpig5", "f": "约 0.4 万", "d": "车库健身小号；HGC 参展", "r": "备选"}, {"id": "harry", "g": "达人 · 车库打造 / DIY（T2）", "n": "Home Gym Harry", "u": "https://www.youtube.com/@homegym_harry", "f": "约 0.2 万", "d": "居家健身小号；HGC 参展", "r": "备选"}, {"id": "graymatter", "g": "社区 / Reddit 入口", "n": "Gray Matter Lifting（Joe Gray）", "u": "https://www.youtube.com/@GrayMatterLifting", "f": "约 1.3 万", "d": "帮 r/Homegym 做到 100 万+ 订阅；Reddit 线先联系", "r": "建议"}, {"id": "freedom", "g": "社区 / Reddit 入口", "n": "Freedom Fitness（Ashton）", "u": "https://www.youtube.com/results?search_query=Freedom+Fitness+top+10+home+gym+reviewers", "f": "—", "d": "每年发布 Top 10 居家健身测评人榜单，可当找人名单", "r": "参考"}, {"id": "nicelikemike", "g": "社区 / Reddit 入口", "n": "Nice Like Mike", "u": "https://www.instagram.com/nicelikemike__/", "f": "约 0.4 万", "d": "居家健身播客常客；HGC 参展", "r": "备选"}, {"id": "fitfather", "g": "达人 · 40+ / 爸爸（T1 / T4）", "n": "Fit Father Project（Dr. Anthony Balduzzi）", "u": "https://www.fitfatherproject.com", "f": "—", "d": "专做 40 岁以上男性；已有 4 万名男性参加", "r": "建议"}, {"id": "davecandy", "g": "达人 · 40+ / 爸爸（T1 / T4）", "n": "Dr. Dave Candy", "u": "https://www.youtube.com/@more4life", "f": "—", "d": "overfiftycoach，面向 50+；HGC 参展", "r": "建议"}, {"id": "athleanx", "g": "达人 · 40+ / 爸爸（T1 / T4）", "n": "ATHLEAN-X（Jeff Cavaliere）", "u": "https://www.youtube.com/@athleanx", "f": "1,400 万+", "d": "做过“40 岁后终身 10 个动作”；体量大，作 T3 参考", "r": "参考"}, {"id": "girvan", "g": "达人 · 女性入门（P4）", "n": "Caroline Girvan", "u": "https://carolinegirvan.com", "f": "约 400 万", "d": "居家哑铃训练标杆；体量大，作参考", "r": "参考"}, {"id": "sydney", "g": "达人 · 女性入门（P4）", "n": "Sydney Cummings Houdyshell", "u": "https://www.youtube.com/results?search_query=Sydney+Cummings+Houdyshell", "f": "约 200 万", "d": "NASM 私教，带重量训练", "r": "参考"}, {"id": "heather", "g": "达人 · 女性入门（P4）", "n": "Heather Robertson", "u": "https://www.instagram.com/heatherrobertsoncom/", "f": "约 200 万+", "d": "无口播计时训练，按周递进", "r": "参考"}, {"id": "kaleigh", "g": "达人 · 女性入门（P4）", "n": "Kaleigh Cohen Strength", "u": "https://www.youtube.com/results?search_query=Kaleigh+Cohen+Strength", "f": "中等", "d": "20 分钟全身哑铃训练，性价比高", "r": "建议"}, {"id": "madfit", "g": "达人 · 女性入门（P4）", "n": "MadFit（Maddie Lymburner）", "u": "https://www.youtube.com/results?search_query=MadFit", "f": "约 900 万", "d": "适合公寓的训练；兼顾 P3", "r": "参考"}, {"id": "annanas", "g": "达人 · 女性入门（P4）", "n": "growingannanas（Anna Engelschall）", "u": "https://www.youtube.com/results?search_query=growingannanas", "f": "约 300 万", "d": "徒手与哑铃训练", "r": "参考"}, {"id": "annavictoria", "g": "达人 · 女性入门（P4）", "n": "Anna Victoria", "u": "https://www.youtube.com/results?search_query=Anna+Victoria+fitness", "f": "约 120 万", "d": "居家力量与塑形", "r": "备选"}, {"id": "ashley", "g": "达人 · 女性入门（P4）", "n": "Ashley The Amazing", "u": "https://www.youtube.com/@ashleytheamazing", "f": "约 8.3 万", "d": "女性创作者，Instagram 为主；HGC 参展", "r": "建议"}, {"id": "vintagepgh", "g": "达人 · 工艺控", "n": "VintageWeightsPGH", "u": "https://www.youtube.com/@vintageweightspgh", "f": "约 1.2 万", "d": "收藏与复古器材，偏工艺质感；HGC 参展", "r": "备选"}, {"id": "pr_ggr", "g": "PR · 垂类测评站（C1 付费主推）", "n": "Garage Gym Reviews · 媒体合作", "u": "https://www.garagegymreviews.com/media-kit", "f": "—", "d": "付费联名内容、请 Coop 测评或背书", "r": "建议"}, {"id": "pr_barbend", "g": "PR · 垂类测评站（C1 付费主推）", "n": "BarBend · 可调哑铃榜单", "u": "https://www.barbend.com/best-adjustable-dumbbells/", "f": "—", "d": "十个类目；争取“Best Durable”", "r": "建议"}, {"id": "pr_breaking", "g": "PR · 垂类测评站（C1 付费主推）", "n": "Breaking Muscle · 可调哑铃榜单", "u": "https://breakingmuscle.com/best-adjustable-dumbbells/", "f": "—", "d": "综合第一为 Snode AD80", "r": "建议"}, {"id": "pr_ggl", "g": "PR · 垂类测评站（C1 付费主推）", "n": "Garage Gym Lab", "u": "https://www.youtube.com/results?search_query=Garage+Gym+Lab", "f": "—", "d": "细致诚实的器材测评站", "r": "建议"}, {"id": "pr_fitvolt", "g": "PR · 垂类测评站（C1 付费主推）", "n": "Fitness Volt", "u": "https://fitnessvolt.com", "f": "—", "d": "测评站，也写居家 DIY 器材", "r": "备选"}, {"id": "pr_mh", "g": "PR · 大众健身与生活方式（暂不做）", "n": "Men's Health", "u": "https://www.menshealth.com", "f": "—", "d": "四年测过 30+ 副可调哑铃，持证教练测试", "r": "备选"}, {"id": "pr_toms", "g": "PR · 大众健身与生活方式（暂不做）", "n": "Tom's Guide · 可调哑铃榜单", "u": "https://tomsguide.com/best-picks/best-adjustable-dumbbells", "f": "—", "d": "作者长期居家训练；第一为 NordicTrack", "r": "备选"}, {"id": "pr_reviewed", "g": "PR · 大众健身与生活方式（暂不做）", "n": "Reviewed（USA Today）", "u": "https://www.reviewed.com/health/best-right-now/best-adjustable-dumbbells", "f": "—", "d": "可调哑铃测评", "r": "备选"}, {"id": "pr_cr", "g": "PR · 大众健身与生活方式（暂不做）", "n": "Consumer Reports", "u": "https://www.consumerreports.org/health/dumbbells/best-adjustable-dumbbells-a7885033731", "f": "—", "d": "测过 Core Home、NordicTrack；一般不接受付费", "r": "参考"}, {"id": "pr_tp", "g": "PR · 大众健身与生活方式（暂不做）", "n": "Task & Purpose", "u": "https://taskandpurpose.com/gear/best-adjustable-dumbbells", "f": "—", "d": "面向军人与退伍军人；对应 P5", "r": "备选"}, {"id": "pr_ls", "g": "PR · 大众健身与生活方式（暂不做）", "n": "Live Science", "u": "https://www.livescience.com/best-adjustable-dumbbells", "f": "—", "d": "已不再向榜单加新品，优先级低", "r": "不建议"}, {"id": "pr_gearpatrol", "g": "PR · 工艺 / 装备 / 车库生活方式（暂不做）", "n": "Gear Patrol · 可调哑铃榜单", "u": "https://www.gearpatrol.com/fitness/a36866841/best-adjustable-dumbbells/", "f": "—", "d": "装备与质感口吻；对应工艺控", "r": "备选"}, {"id": "pr_aom", "g": "PR · 工艺 / 装备 / 车库生活方式（暂不做）", "n": "The Art of Manliness", "u": "https://www.artofmanliness.com/featured/garage-gym/", "f": "—", "d": "刊过车库健身房长文；读者偏 35+ 男性", "r": "备选"}, {"id": "x_massenomics", "g": "不建议（命中排除标签或非美国）", "n": "Massenomics", "u": "https://www.youtube.com/@Massenomics", "f": "约 9.3 万", "d": "力量举播客；排除（Powerlifting）", "r": "不建议"}, {"id": "x_deadliest", "g": "不建议（命中排除标签或非美国）", "n": "Deadliestlift", "u": "https://www.youtube.com/@deadliestlift", "f": "—", "d": "大重量；排除", "r": "不建议"}, {"id": "x_lilweight", "g": "不建议（命中排除标签或非美国）", "n": "Lilweightlifter", "u": "https://www.youtube.com/@dougberninger", "f": "—", "d": "举重；排除", "r": "不建议"}, {"id": "x_usawa", "g": "不建议（命中排除标签或非美国）", "n": "Usawa Fitness", "u": "https://www.youtube.com/@UsawaFitness", "f": "—", "d": "大重量力量；排除", "r": "不建议"}, {"id": "x_hypertrophy", "g": "不建议（命中排除标签或非美国）", "n": "Garage Hypertrophy", "u": "https://www.youtube.com/@garagehypertrophy", "f": "—", "d": "偏增肌大重量；排除", "r": "不建议"}, {"id": "x_colonial", "g": "不建议（命中排除标签或非美国）", "n": "Colonial Barbell Club", "u": "https://www.youtube.com/@colonialbarbellclub", "f": "约 400", "d": "杠铃俱乐部；排除", "r": "不建议"}, {"id": "x_frugal", "g": "不建议（命中排除标签或非美国）", "n": "Frugal Home Gym", "u": "https://www.youtube.com/@FrugalHomeGym", "f": "约 0.3 万", "d": "省钱向；与“价格敏感”排除冲突", "r": "不建议"}, {"id": "x_tupropio", "g": "不建议（命中排除标签或非美国）", "n": "Tu Propio Gym", "u": "https://www.youtube.com/@tupropiogym", "f": "—", "d": "西语，非美国主市场", "r": "不建议"}]</script>
+<script>
+{
+const rows=JSON.parse(document.getElementById('lsData').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rk={'建议':'r1','备选':'r2','参考':'r3','不建议':'r4'};
+let state={},db=null,mode='local';
+try{state=JSON.parse(localStorage.getItem('p19ls')||'{}')}catch(e){}
+const groups=[...new Set(rows.map(r=>r.g))];
+const box=document.getElementById('lsGroups');
+box.innerHTML=groups.map(g=>`<div class="lsg"><h3>${esc(g)}</h3><div class="tw"><table class="lst"><thead><tr><th class="ck">做</th><th class="ck">不做</th><th>名称</th><th>粉丝</th><th class="dcol">简介 / 对应人群</th><th>建议</th></tr></thead><tbody>${rows.filter(r=>r.g===g).map(r=>`<tr data-id="${esc(r.id)}"><td class="ck"><input type="checkbox" class="yes" aria-label="做：${esc(r.n)}"></td><td class="ck"><input type="checkbox" class="no" aria-label="不做：${esc(r.n)}"></td><td class="nm">${r.u.startsWith('https://')?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}</a>`:esc(r.n)}</td><td class="f">${esc(r.f)}</td><td class="dcol">${esc(r.d)}</td><td><span class="rk ${rk[r.r]||'r3'}">${esc(r.r)}</span></td></tr>`).join('')}</tbody></table></div></div>`).join('');
+const paint=()=>{let d=0,s=0;document.querySelectorAll('.lst tr[data-id]').forEach(tr=>{const v=state[tr.dataset.id]||'';tr.querySelector('.yes').checked=v==='do';tr.querySelector('.no').checked=v==='skip';tr.className=v==='do'?'do':v==='skip'?'skip':'';if(v==='do')d++;if(v==='skip')s++;});document.getElementById('lsCount').textContent=`做 ${d} · 不做 ${s} · 未定 ${rows.length-d-s}`;};
+const sync=document.getElementById('lsSync');
+const setSync=(t,c)=>{sync.textContent=t;sync.className='sync '+c};
+async function save(id,v){
+  if(v)state[id]=v;else delete state[id];paint();
+  if(mode==='db'){try{await db.doc('decisions/'+id).set({v:v||'',at:Date.now()})}catch(e){setSync('保存失败：你可能只有查看权限，本次勾选只在本机显示','off')}}
+  else{try{localStorage.setItem('p19ls',JSON.stringify(state))}catch(e){}}
+}
+box.addEventListener('change',e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;const id=tr.dataset.id;let v='';if(e.target.classList.contains('yes'))v=e.target.checked?'do':'';else v=e.target.checked?'skip':'';save(id,v);});
+paint();
+const offMsg=()=>{sync.innerHTML='GitHub 版：勾选只保存在本机浏览器。团队共享勾选请用 <a href="https://claude.ai/artifact/4DtboxMPLyTKseuXqC4wCs">claude.ai 版本</a>';sync.className='sync off'};
+const t=setTimeout(()=>{if(mode!=='db')offMsg()},10000);
+(async()=>{try{
+  if(!window.claude||!claude.use){clearTimeout(t);offMsg();return;}
+  db=await claude.use('db');clearTimeout(t);
+  if(!db){offMsg();return;}
+  mode='db';setSync('已连接：勾选对所有打开本页的团队成员同步','ok');
+  db.collection('decisions').onSnapshot(snap=>{const n={};snap.docs.forEach(d=>{const x=d.data();if(x&&(x.v==='do'||x.v==='skip'))n[d.id]=x.v;});state=n;paint();},err=>setSync('同步中断，请刷新页面','off'));
+}catch(e){setSync('共享勾选未连接：当前只保存在本机浏览器','off')}})();
+}
+</script>
+</div>
+</html>
