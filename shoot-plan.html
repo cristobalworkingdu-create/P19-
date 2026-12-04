@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P19 拍摄落地拆解方案</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f5f6f7;--paper:#fff;--fg:#1a1f24;--muted:#5b646e;--line:#dce0e5;--accent:#1f4e79;--accent-soft:#e7eef6;--th:#f0f2f4;
+--font:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--data:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#13171c;--paper:#1b2127;--fg:#e5e8eb;--muted:#99a3ad;--line:#2d353e;--accent:#8fb9e2;--accent-soft:#1e2d3c;--th:#222a32;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.75}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left));display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap}
+.top b{font-size:14px;letter-spacing:.04em}
+.top a{font-size:13px;color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.top a.on,.top a:hover{color:var(--fg);border-bottom-color:var(--accent)}
+.shell{max-width:1240px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 64px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px}
+.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 88px);overflow:auto;font-size:13px}
+.toc ul{list-style:none;margin:0;padding:0}.toc ul ul{padding-left:12px}
+.toc a{display:block;padding:3px 0;color:var(--muted);text-decoration:none;line-height:1.45}
+.toc a:hover{color:var(--accent)}
+.toc>ul>li>a{color:var(--fg);font-weight:500;margin-top:6px}
+main{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:36px 44px;min-width:0}
+main h1{font-size:28px;margin:0 0 6px;line-height:1.3}
+main h2{font-size:21px;margin:44px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+main h3{font-size:17px;margin:28px 0 10px}
+main p{margin:10px 0}
+main ul,main ol{padding-left:22px}main li{margin:4px 0}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--th);font-weight:600;white-space:nowrap}
+td{font-family:var(--font)}
+img{max-width:100%;height:auto;border-radius:6px;border:1px solid var(--line);display:block;margin:14px 0}
+figure{margin:16px 0}figcaption{font-size:12.5px;color:var(--muted)}
+blockquote{margin:12px 0;padding:8px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 6px 6px 0}
+.meta{color:var(--muted);font-size:13px}
+.shell.one{grid-template-columns:minmax(0,1040px);justify-content:center}
+@media (max-width:900px){.shell{grid-template-columns:1fr}.toc{display:none}main{padding:24px 18px}}
+</style></head><body>
+<header class="top"><div class="in"><b>MERACH P19</b><a href="index.html" class="">总览</a><a href="product.html" class="">产品营销方案</a><a href="imc.html" class="">整合营销方案</a><a href="comp/" class="">对标竞品参数页</a><a href="explore.html" class="">Explore 教育页</a><a href="handoff.html" class="">开发需求</a><a href="market.html" class="">市场容量</a></div></header>
+<div class="shell one"><main><style>main h1+p,main hr+h1{margin-top:0}main hr{scroll-margin-top:72px;border:0;border-top:2px solid var(--line);margin:56px 0 24px}</style><h1>P19 拍摄落地拆解方案</h1>
+<p class="meta">2026-12-04 更新 · 2 天拍摄、不拍白底 · <a href="https://claude.ai/artifact/5S3u9j7jVpeEvemNa1oxMe">Claude 在线文档（可编辑版）</a> · <a href="shoot-ref.html">拍摄参考案例</a></p>
+
+<h2>结论</h2>
+<p>在国内集中拍 2 天（12/4 改），一个拍摄团队、一批样品。不拍白底：Amazon 白底主图和 360° 改用 3D 数模渲染出图。S22 天平已降为备用，不拍。</p>
+<ul>
+<li><strong>2 天怎么分：</strong> 第 1 天工厂（车间 + 品质实验室 + 厂区空地），第 2 天综合棚（上午深色产品区，下午车库 / 客厅布景 + 外籍模特）。</li>
+<li><strong>费用：</strong> 询价前估算 5.0–8.0 万元人民币，不含样品和差旅。</li>
+<li><strong>时间：</strong> 建议 12/9–12/10 拍摄（待确认），12/16 前交首屏视频、广告切片和产品页主图，赶在预售上架前。</li>
+<li><strong>参考案例：</strong> 已插入「视频脚本」和「平面脚本」两部分，拍摄团队按案例对齐风格。</li>
+</ul>
+<h2>拍摄日安排</h2>
+<p>同一个场地、同一套布光能拍的全部放在一起；视频和静帧同一机位先后拍，横版和竖版用高分辨率一次拍出、后期裁切。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>天</th>
+<th>场地</th>
+<th>拍什么（编号）</th>
+<th>为什么放一起</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 天 上午</td>
+<td>工厂车间</td>
+<td>S17 CNC、热处理、电镀工序；工程师讲解同步录音（工艺讲解视频）；S24 加工件平铺（深色台面）</td>
+<td>工序只能在工厂拍；讲解顺便录，加工件现场取</td>
+</tr>
+<tr>
+<td>第 1 天 下午</td>
+<td>工厂品质实验室 + 厂区空地</td>
+<td>S06 室内跌落（按已通过的条件复现：65 lb 满载、多角度、橡胶地面 1 米，慢动作 + 尺标 + 计数；水泥地面不拍）、S21 称重；S42 室外 5 米高空跌落演示（厂区空地，租剪刀车）</td>
+<td>用工厂现成的测试设备和电子秤；室内、室外跌落同一个下午拍完</td>
+</tr>
+<tr>
+<td>第 2 天 上午</td>
+<td>综合棚 · 深色区</td>
+<td>S01 落地瞬间（高速）、S15 电镀与滚花微距、S14 档位（不拍微调片）、S03 选重滑块、S04 插销锁片、S23 插销慢动作 + 收音、S09 满载持握、S27 手握特写、S38 单手换重 8 秒一镜到底、S39 握把与推钮近景、S40 平衡与噪音测试（加一镜与传统圆哑铃并排放倒、居中回稳）、S41 拆片演示 20 秒；S34 P19 + P20 深色布景；S31 开箱平铺（深色台面）</td>
+<td>同一套深色侧光 + 微距镜头 + 高速机，手模只请半天</td>
+</tr>
+<tr>
+<td>第 2 天 下午</td>
+<td>综合棚 · 车库 / 客厅布景</td>
+<td>必拍：S18 主 KV、S05 递减组（放回底座一推换重）、S08 推举与侧平举、S37 第三段、S10 女性侧平举、S16 开箱与换重教程。有余时再拍：S20 居家静物、S11 锤式弯举、S12 单臂划船、S13 公寓一角</td>
+<td>棚内搭车库和客厅两角，不转场；男模、女模都只请下午</td>
+</tr>
+</tbody>
+</table></div>
+<p>顺带产出：品牌主视频 60s / 30s、工艺讲解视频、主 KV 与分人群 KV（P1b、P3、P4）、Amazon 场景图，都从这 2 天的素材里出，不另拍；Amazon 白底主图用 3D 渲染。</p>
+<h2>不单独拍的项目</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>怎么做</th>
+<th>谁做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S02 白底主图、S20 白底 360°</td>
+<td>不拍白底：用设计冻结 3D 数模渲染出纯白底图（Amazon 主图要求纯白背景）和 360° 序列</td>
+<td>内部 / Claude 协助</td>
+</tr>
+<tr>
+<td>S07 爆炸图</td>
+<td>用设计冻结 3D 数模渲染（已有 P19 + P20 模型）</td>
+<td>内部 / Claude 协助</td>
+</tr>
+<tr>
+<td>S25 镀层厚度、S26 换重三步、S28 档位图、S30 尺寸图</td>
+<td>设计出图，素材取自第 2 天</td>
+<td>内部设计</td>
+</tr>
+<tr>
+<td>S29 实测读数图</td>
+<td>第 1 天称重数据出来后出图</td>
+<td>内部设计</td>
+</tr>
+<tr>
+<td>S33 预售优惠图、S36 EDM 头图</td>
+<td>设计出图</td>
+<td>内部设计</td>
+</tr>
+<tr>
+<td>S32 广告切片、S37 首屏视频</td>
+<td>用 2 天素材剪辑；S37 = 第 1 天工序 + 跌落 + 第 2 天训练</td>
+<td>拍摄团队后期</td>
+</tr>
+<tr>
+<td>S35 红人素材包</td>
+<td>整理第 1 天原片 + 说明文档</td>
+<td>市场部</td>
+</tr>
+<tr>
+<td>S19 Power Users</td>
+<td>在国内招募外籍测试者（P1a 形象、有训练习惯），预售前寄样试用后自拍 3–5 条；寄样 + 小额费用，肖像授权，FTC 披露</td>
+<td>市场部（你负责招募）</td>
+</tr>
+</tbody>
+</table></div>
+<h2>人员、样品与道具</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>需要</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拍摄团队</td>
+<td>导演兼摄影 1、摄影助理兼灯光 1、平面摄影 1</td>
+<td>2 天同一个团队；制片由我方人员兼任</td>
+</tr>
+<tr>
+<td>模特</td>
+<td>外籍男模 1（35–45 岁，有训练底子，P1a 形象，第 2 天下午）；女模 1（P4，第 2 天下午）；手模 1（第 2 天上午）</td>
+<td>身上不出现任何品牌 logo，尤其是竞品</td>
+</tr>
+<tr>
+<td>样品</td>
+<td>P19 至少 4 对：1 对用于室内跌落，1 对用于 5 米跌落（含预演），2 对外观完好用于棚拍和场景；P20 哑铃架 1–2 个；包装成品</td>
+<td>包装未定稿则 S31、S16 顺延</td>
+</tr>
+<tr>
+<td>设备</td>
+<td>高速摄影（≥ 120 fps，用于 S01、S06、S23、S42）、微距镜头、收音；电镀件控光（柔光棚、黑旗），P19 全身亮银（CMF V3.0）；不拍白底，不需要转台</td>
+<td>由拍摄团队自带，询价时写明</td>
+</tr>
+<tr>
+<td>场景道具</td>
+<td>地胶、卧推凳、深蹲架（棚内没有则租）、车库布景小物</td>
+<td>车库要“布置讲究”，不要杂物堆</td>
+</tr>
+<tr>
+<td>合规</td>
+<td>模特肖像授权（全球、全渠道、至少 2 年）、工厂拍摄许可</td>
+<td>工厂镜头不拍到其他客户的产品</td>
+</tr>
+</tbody>
+</table></div>
+<h2>时间表与前置条件</h2>
+<p>拍摄日期为建议，倒推自“预售最晚 12 月内上架”。</p>
+<ol>
+<li><strong>12/5 前：</strong> 确认样品数量与包装状态；确认拍摄日能按已通过的条件复现室内跌落（S06）；确认工厂能安排剪刀车和空地（S42）。</li>
+<li><strong>12/5–12/8：</strong> 询价定团队、定综合棚（含车库 / 客厅布景）、选模特。</li>
+<li><strong>12/9–12/10（建议）：</strong> 第 1 天工厂 → 第 2 天综合棚。</li>
+<li><strong>12/11–12/16：</strong> 第一批后期：S37 首屏视频、S32 广告切片、产品页主图（3D 白底 + 实拍场景）、S19 外籍测试者内容 → 预售上架。</li>
+<li><strong>12/17–12/23：</strong> 信息图、A+、品牌主视频、工艺讲解视频、S35 红人素材包。</li>
+<li><strong>3/3 正式发售后：</strong> 腰尾部博主与用户 UGC。</li>
+</ol>
+<p>跌落测试已通过（11/23），拍摄日只需按同条件复现。如果工厂当天无法安排：S06 后补，S37 先用“CNC + 居家训练”两段上线，跌落镜头补到后替换。</p>
+<h2>费用估算与财务口径</h2>
+<p>以下为询价前的区间估算（人民币），定团队后替换为报价。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>估算（万元）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 天 工厂</td>
+<td>1.0–1.5</td>
+<td>团队 1 天 + 高速设备 + 剪刀车半天（约 0.1–0.2 万，含持证操作员）</td>
+</tr>
+<tr>
+<td>第 2 天 综合棚</td>
+<td>2.5–4.0</td>
+<td>棚租（含车库 / 客厅布景）+ 团队 + 手模半天 + 外籍男模半天 + 女模半天 + 道具</td>
+</tr>
+<tr>
+<td>后期剪辑调色</td>
+<td>1.5–2.5</td>
+<td>S37、S32、品牌主视频、工艺讲解视频</td>
+</tr>
+<tr>
+<td>设计出图与 3D</td>
+<td>0</td>
+<td>内部完成，含 3D 白底图；外包则另加 0.5–1.0</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td><strong>5.0–8.0</strong></td>
+<td>不含样品、差旅；Power Users 费用归红人预算</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>财务口径（待财务确认）</strong></p>
+<ul>
+<li><strong>会计科目：</strong> 销售费用—广告宣传费（内容制作）。</li>
+<li><strong>费用性质：</strong> 一次性内容制作费，当期费用化。</li>
+<li><strong>分账归口：</strong> P19 上市项目（市场部）；美国、德国共用一套素材，分摊比例待定。</li>
+<li><strong>结算节奏：</strong> 拍摄团队签约付 50% 定金、交付验收后付 50%；模特、场地当日结清。</li>
+</ul>
+<h2>降本选项与待你确认</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>降本做法</th>
+<th>省多少（估）</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不单请平面摄影，从视频里抽静帧</td>
+<td>0.5–1.0 万</td>
+<td>静帧画质略降；主 KV 仍单独打光拍</td>
+</tr>
+<tr>
+<td>第 2 天下午只拍必拍镜头</td>
+<td>约 0.3–0.5 万</td>
+<td>产品页动作图和公寓场景减少</td>
+</tr>
+<tr>
+<td>美国真实车库场景交给 3/3 正式发售后的红人与用户 UGC</td>
+<td>不去美国补拍</td>
+<td>发售后才有</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>待你确认</strong></p>
+<ul>
+<li>☐ 拍摄地：工厂在哪个城市？综合棚放在工厂所在城市，还是就近？</li>
+<li>☐ 样品：拍摄前能拿到几对设计冻结样品？包装是否定稿？</li>
+<li>☐ 跌落：室内能否按已通过的条件复现？室外 5 米落在什么地面？工厂能否安排剪刀车和空地？</li>
+<li>☐ 模特：外籍男模（35–45 岁）的预算是否可以？</li>
+<li>☐ 日期：12/9–12/10 是否可行？</li>
+</ul>
+<hr id="video">
+
+<h1>视频脚本</h1>
+<p><strong>通用要求</strong></p>
+<ul>
+<li>横版 16:9 拍 4K，竖版 9:16 从同一素材裁切，拍时主体居中偏上，给字幕留位置。</li>
+<li>产品全身亮银电镀：深色背景 + 侧光，柔光棚和黑旗控反光，画面里不能映出人和杂物。</li>
+<li>字幕用英文，按对外口径写：材料只说 all metal，不说 stainless；跌落只说 150 times at full 65 lb；不说 most compact、expandable。</li>
+<li>每次换重都在底座里完成，任何镜头都不能出现半空卸片。</li>
+</ul>
+<h2>S37 首屏视频 · 15 秒</h2>
+<p>用途：教育页首屏、产品页首屏。静音循环，无配音。出 16:9 和 9:16 两版，文件 ≤ 4 MB，末帧要能接回首帧。</p>
+<p><strong>参考案例</strong>：「CNC 电镀」竖版短片（18 秒）。学它的开场：CNC 车削特写 → 电镀件亮面高光 → 端盘 logo 慢转，3 秒内交代“金属 + 精加工”。P19 首屏开场照此拍亮银配重片与调节杆，再接跌落和训练。</p>
+<p><a href="assets/shoot-ref/cnc-plating.mp4"><img alt="CNC 电镀案例关键帧" src="assets/shoot-ref/strip_cncplate.jpg" /></a></p>
+<p><a href="assets/shoot-ref/cnc-plating.mp4">▶ 打开原视频：CNC 电镀短片</a></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>镜号</th>
+<th>时长</th>
+<th>画面</th>
+<th>机位 / 运镜</th>
+<th>字幕 / 声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0–2s</td>
+<td>CNC 刀具切削握把，冷却液飞溅</td>
+<td>微距，慢推</td>
+<td>无（页面章节标签显示 All metal）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2–4s</td>
+<td>电镀配重片转动，高光扫过</td>
+<td>微距，转台</td>
+<td>无</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4–6.5s</td>
+<td>65 lb 哑铃从 1 米落到橡胶地面，高速慢放</td>
+<td>低机位侧面</td>
+<td>无（章节标签 Drop tested）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6.5–9s</td>
+<td>捡起，放回底座，单手一推换重</td>
+<td>中景</td>
+<td>无</td>
+</tr>
+<tr>
+<td>5</td>
+<td>9–12s</td>
+<td>车库里男模推举或侧平举</td>
+<td>中景跟拍</td>
+<td>无（章节标签 One push）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>12–15s</td>
+<td>放回底座，收在产品 3/4 角度，色调与第 1 镜衔接</td>
+<td>固定</td>
+<td>无</td>
+</tr>
+</tbody>
+</table></div>
+<p>素材来源：S17、S06、S18、S08，不单独拍。</p>
+<h2>S17 工厂短片 · 15 秒</h2>
+<p>用途：Crafted 影片卡、预售广告、Pitch Deck。保留现场声，无配音。</p>
+<p><strong>参考案例</strong>：「CNC 电镀」短片（18 秒）或「CNC」加工短片（竖版 52 秒），二选一定调。学它们的微距机位：刀具切削、冷却液与金属屑、旋转件高光，1–2 秒一切；15 秒版 CNC 加工与电镀成品各占一半。</p>
+<p><a href="assets/shoot-ref/cnc-machining.mp4"><img alt="CNC 加工案例关键帧" src="assets/shoot-ref/strip_cnc.jpg" /></a></p>
+<p><a href="assets/shoot-ref/cnc-machining.mp4">▶ 打开原视频：CNC 加工短片</a> · <a href="assets/shoot-ref/cnc-plating.mp4">▶ CNC 电镀短片</a></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>镜号</th>
+<th>时长</th>
+<th>画面</th>
+<th>机位 / 运镜</th>
+<th>字幕 / 声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0–3s</td>
+<td>钢棒毛坯</td>
+<td>中景</td>
+<td>Starts as solid steel.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3–6s</td>
+<td>CNC 加工握把、调节杆</td>
+<td>微距</td>
+<td>CNC machined to 0.05 mm.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6–9s</td>
+<td>热处理工件出炉（能拍则拍，不能拍换成调节杆成品特写）</td>
+<td>中景</td>
+<td>Heat-treated 42CrMo.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>9–12s</td>
+<td>电镀线挂件出槽，配重片高光</td>
+<td>微距</td>
+<td>Triple-layer plating.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>12–15s</td>
+<td>组装好的 P19 放在底座里，3/4 定格</td>
+<td>固定</td>
+<td>All metal. Built to Take the Drop.</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意：不拍到其他客户的产品；工人戴手套、穿统一工服。</p>
+<h2>S06 跌落测试 · 30 秒</h2>
+<p>用途：Durable 主视频；另剪 6 秒、15 秒广告版。测试条件：65 lb 满载、橡胶地面、1 米、多角度。画面里要有尺标和计数牌。</p>
+<p><strong>参考案例</strong>：室内跌落测试视频（REP 测评，约 6.5 分钟）。学它的室内实测感：健身房地胶、真人从站姿高度松手、多角度落地、落地后马上上手检查锁片和换重。P19 版本加尺标和计数牌，只用橡胶地面。</p>
+<p><a href="assets/shoot-ref/drop-indoor.mp4"><img alt="室内跌落案例关键帧" src="assets/shoot-ref/strip_indoor.jpg" /></a></p>
+<p><a href="assets/shoot-ref/drop-indoor.mp4">▶ 打开原视频：室内跌落测试</a></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>镜号</th>
+<th>时长</th>
+<th>画面</th>
+<th>机位 / 运镜</th>
+<th>字幕 / 声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0–4s</td>
+<td>测试台全景：哑铃提到 1 米（尺标入画），计数牌写 Drop 1 / 150</td>
+<td>固定全景</td>
+<td>65 lb. 1 m. Rubber gym floor.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4–8s</td>
+<td>释放、落地，高速慢放</td>
+<td>低机位</td>
+<td>保留落地声</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8–14s</td>
+<td>侧面、端面、边缘着地连续摔，快剪</td>
+<td>三个机位</td>
+<td>Multiple angles.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>14–18s</td>
+<td>计数牌翻到 150 / 150</td>
+<td>特写</td>
+<td>150 drops.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>18–26s</td>
+<td>捡起，放回底座，单手一推换重，提起</td>
+<td>中景一镜到底</td>
+<td>Still changes weight smoothly.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>26–30s</td>
+<td>产品定格</td>
+<td>固定</td>
+<td>Drop-tested 150 times at a full 65 lb.</td>
+</tr>
+</tbody>
+</table></div>
+<p>不拍水泥地面测试；字幕不出现 indestructible、摔不坏。</p>
+<h2>S42 5 米高空跌落演示 · 20 秒</h2>
+<p>用途：Durable、首屏视频备选、广告 6 秒 / 15 秒、PR。地点：工厂厂区空地，租剪刀车。落地后必须一镜到底展示照常使用，不在落地和换重之间剪辑。</p>
+<p><strong>参考案例</strong>：室外剪刀车高空跌落（竖版 56 秒）。学它的结构：远景交代剪刀车升到高度 → 慢动作落地 → 近景检查完好。P19 版本加 Demonstration only 字幕，不做和其他产品材质对比的旁白。</p>
+<p><a href="assets/shoot-ref/drop-outdoor.mp4"><img alt="室外剪刀车跌落案例关键帧" src="assets/shoot-ref/strip_outdoor.jpg" /></a></p>
+<p><a href="assets/shoot-ref/drop-outdoor.mp4">▶ 打开原视频：室外剪刀车高空跌落</a></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>镜号</th>
+<th>时长</th>
+<th>画面</th>
+<th>机位 / 运镜</th>
+<th>字幕 / 声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0–4s</td>
+<td>剪刀车升到 5 米，工作人员手持 65 lb P19，高度标识入画</td>
+<td>低机位仰拍，全景</td>
+<td>5 m. 65 lb.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4–7s</td>
+<td>松手，哑铃自由落下</td>
+<td>地面高速机位，120 fps 慢放</td>
+<td>保留落地声</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7–9s</td>
+<td>落地瞬间</td>
+<td>第二机位侧面特写</td>
+<td>无</td>
+</tr>
+<tr>
+<td>4</td>
+<td>9–17s</td>
+<td>捡起、放回底座、一推换重、提起，配重片锁住</td>
+<td>中景一镜到底</td>
+<td>Still works. No edit.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>17–20s</td>
+<td>产品定格</td>
+<td>固定</td>
+<td>Built to Take the Drop. 小字：Demonstration only. Don’t try this at home.</td>
+</tr>
+</tbody>
+</table></div>
+<p>拍前准备：用备用样品先预演一次，确认落地后能正常换重；落地地面与产品端确认（建议与跌落测试同为橡胶地面）；地面拉警戒线，落点 3 米内不站人；剪刀车操作员持证。字幕只写 demonstration，不写 test，也不写 indestructible。</p>
+<h2>S21 称重测试 · 20 秒</h2>
+<p>用途：Crafted 画廊第一张。重量精度 ±1.5% 已确认（11/26），第 1 天正常拍；记录每档左右读数，用于 S29 读数图和教育页滑块。结尾加字幕 Within ±1.5% at every setting.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>镜号</th>
+<th>时长</th>
+<th>画面</th>
+<th>机位 / 运镜</th>
+<th>字幕 / 声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0–2s</td>
+<td>电子秤归零</td>
+<td>俯拍微距</td>
+<td>无</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2–10s</td>
+<td>左只依次放 10 / 25 / 45 / 65 lb，每档读数停 2 秒</td>
+<td>俯拍</td>
+<td>Every setting, on the scale.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>10–18s</td>
+<td>同档位换右只，后期与左只读数分屏并排</td>
+<td>俯拍</td>
+<td>Left and right match.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>18–20s</td>
+<td>两只并排放在秤旁</td>
+<td>固定</td>
+<td>无</td>
+</tr>
+</tbody>
+</table></div>
+<h2>S38 单手换重一镜到底 · 8 秒</h2>
+<p>用途：Easy 屏、Reddit 和评论区回复。不剪辑、不加速。</p>
+<p><strong>参考案例</strong>：REP x PÉPIN 卖点呈现视频（44 秒）。学它的“一个镜头一个卖点”：深色背景、产品居中、底部一行大写字幕，单镜 3–5 秒。S38、S40、S05 都照此出卖点短片，字幕只用 P19 自己的数据。本条字幕：One push. One side. Done.</p>
+<p><a href="assets/shoot-ref/selling-points.mp4"><img alt="卖点呈现案例关键帧" src="assets/shoot-ref/strip_selling.jpg" /></a></p>
+<p><a href="assets/shoot-ref/selling-points.mp4">▶ 打开原视频：REP x PÉPIN 卖点呈现</a></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>镜号</th>
+<th>时长</th>
+<th>画面</th>
+<th>机位 / 运镜</th>
+<th>字幕 / 声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0–8s</td>
+<td>哑铃放回底座，手推选择器从 25 lb 到 45 lb，单手提起，选中的配重片锁住，其余留在底座</td>
+<td>俯侧 45°，中景固定</td>
+<td>One push. One side. No edit.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>S40 平衡与噪音 · 15 秒</h2>
+<p>用途：Easy 平衡卡、测评素材包。现场收音，不加音乐。</p>
+<p><strong>参考案例</strong>：同 S38（REP x PÉPIN 卖点呈现视频）。本条字幕：Balanced like a classic round dumbbell. No rattle.</p>
+<p><a href="assets/shoot-ref/selling-points.mp4">▶ 打开原视频：REP x PÉPIN 卖点呈现</a></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>镜号</th>
+<th>时长</th>
+<th>画面</th>
+<th>机位 / 运镜</th>
+<th>字幕 / 声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0–4s</td>
+<td>手握满载哑铃左右晃动</td>
+<td>中景</td>
+<td>No rattle.（现场声）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4–8s</td>
+<td>放回底座、推选择器、提起</td>
+<td>中景</td>
+<td>现场声</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8–15s</td>
+<td>P19 与一只传统圆哑铃并排放倒，两只都居中回稳（参考 11/23 工厂视频，换干净地面）</td>
+<td>低机位</td>
+<td>Balanced like a classic round dumbbell.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>S05 递减组 · 15 秒</h2>
+<p>用途：Easy 的 Drop Set 卡、P1b 广告。</p>
+<p><strong>参考案例</strong>：同 S38（REP x PÉPIN 卖点呈现视频）。本条字幕：One push. Next weight.</p>
+<p><a href="assets/shoot-ref/selling-points.mp4">▶ 打开原视频：REP x PÉPIN 卖点呈现</a></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>镜号</th>
+<th>时长</th>
+<th>画面</th>
+<th>机位 / 运镜</th>
+<th>字幕 / 声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0–4s</td>
+<td>男模 50 lb 推举到力竭</td>
+<td>中景</td>
+<td>50 lb</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4–7s</td>
+<td>放回底座，单手一推到 40 lb，提起</td>
+<td>近景</td>
+<td>40</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7–10s</td>
+<td>继续推举</td>
+<td>中景</td>
+<td>无</td>
+</tr>
+<tr>
+<td>4</td>
+<td>10–13s</td>
+<td>放回底座，推到 30 lb</td>
+<td>近景</td>
+<td>30</td>
+</tr>
+<tr>
+<td>5</td>
+<td>13–15s</td>
+<td>完成，放回底座</td>
+<td>中景</td>
+<td>Drop the weight, not the set.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>S16 开箱与换重教程 · 45–60 秒</h2>
+<p>用途：产品页、客服、Amazon。包装未定稿则顺延。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>镜号</th>
+<th>时长</th>
+<th>画面</th>
+<th>机位 / 运镜</th>
+<th>字幕 / 声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>约 10s</td>
+<td>开箱，取出两只 P19、两个底座、说明书</td>
+<td>俯拍</td>
+<td>What's in the box</td>
+</tr>
+<tr>
+<td>2</td>
+<td>约 6s</td>
+<td>哑铃放在底座里，指示窗特写</td>
+<td>微距</td>
+<td>Set it in the base.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>约 8s</td>
+<td>推选择器到目标档位</td>
+<td>近景</td>
+<td>Push the selector to your weight.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>约 8s</td>
+<td>提起，展示锁住的配重片和留在底座的配重片</td>
+<td>近景</td>
+<td>Lift. The rest stay in the base.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>约 8s</td>
+<td>放回底座，再推选择器</td>
+<td>近景</td>
+<td>To change again, set it in the base.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>约 8s</td>
+<td>在训练垫上训练，平稳放下</td>
+<td>中景</td>
+<td>Train on a mat. Set it down when you can.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>S32 广告切片包（不另拍）</h2>
+<p>全部从上面的素材剪。每个版本出 16:9、9:16、1:1 三个比例。15 秒版最后 3 秒统一为产品加优惠条：$699 pre-order · Free dumbbell stand · Ships Feb 2027（以整合营销方案为准）。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>时长</th>
+<th>结构</th>
+<th>结尾文案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 耐摔</td>
+<td>6s</td>
+<td>S42 5 米落地慢放 → 计数 150 → 产品</td>
+<td>150 drops at full 65 lb.</td>
+</tr>
+<tr>
+<td>A 耐摔</td>
+<td>15s</td>
+<td>S06 精华 → S42 5 米跌落 → 推举 → 优惠条</td>
+<td>Built to Take the Drop.</td>
+</tr>
+<tr>
+<td>B 质感</td>
+<td>6s</td>
+<td>电镀高光 → 产品</td>
+<td>All metal. Built to last.</td>
+</tr>
+<tr>
+<td>B 质感</td>
+<td>15s</td>
+<td>S17 精华 → 产品 → 优惠条</td>
+<td>Made to look as good as it lifts.</td>
+</tr>
+<tr>
+<td>C 顺手</td>
+<td>6s</td>
+<td>S38 一推 → 提起</td>
+<td>One push. One side.</td>
+</tr>
+<tr>
+<td>C 顺手</td>
+<td>15s</td>
+<td>S38 → S05 递减组 → 优惠条</td>
+<td>Drop the weight, not the set.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>S19 Power Users 拍摄指引（发给外籍测试者）</h2>
+<ul>
+<li><strong>拍什么</strong>：自己训练时用 P19 的真实片段，15–30 秒，竖屏 9:16，里面要有一次换重。</li>
+<li><strong>怎么拍</strong>：手机放三脚架，光线充足，背景整洁，画面里不出现其他品牌 logo。</li>
+<li><strong>可以说</strong>：自己的真实感受，比如握感、换重、做工。</li>
+<li><strong>不要说</strong>：价格对比、竞品名称、indestructible、stainless；不要故意摔哑铃。</li>
+<li><strong>必须</strong>：视频说明写 I received P19 for testing.；签肖像与内容授权。</li>
+<li><strong>交付</strong>：原片，加一句话介绍（名字、训练几年）。</li>
+</ul>
+<hr id="stills">
+
+<h1>平面脚本</h1>
+<p><strong>通用要求</strong></p>
+<ul>
+<li>产品按 CMF V3.0 全身亮银；电镀件用柔光棚 + 黑旗控反光，画面里不能映出人和杂物。</li>
+<li>KV 和主图选 3/4 侧面或手持角度，不要正对侧框（笼架）。</li>
+<li>不拍白底：Amazon 白底主图和 360° 用 3D 渲染出图。实拍背景统一深色，接近页面底色 #0F1012；车库 / 客厅场景除外。</li>
+<li>同一机位同时出横版和竖版（或一次拍宽、后期裁）；交付 RAW + 精修 JPG。</li>
+<li>模特衣服和画面中不出现任何品牌 logo，尤其是竞品。</li>
+</ul>
+<p><strong>参考案例</strong>：两组 REP 官方图（见本部分底部：图 1 REP x PÉPIN，图 2 DB Stand）。下表「参考」列中，P = 图 1 编号，D = 图 2 编号。拍摄团队按编号对齐构图、布光和背景色；只学拍法，不出现对方产品与 logo。</p>
+<h2>第 1 天 · 工厂</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>用在哪（尺寸）</th>
+<th>构图</th>
+<th>角度 / 布光</th>
+<th>道具 / 模特</th>
+<th>参考</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S17-P 工厂静帧</td>
+<td>工艺讲解、Pitch Deck（16:9）</td>
+<td>CNC 加工中的握把，车间背景虚化</td>
+<td>侧逆光，保留冷却液反光</td>
+<td>工人手部（戴手套）</td>
+<td>视频脚本 S17 案例</td>
+<td>不拍到其他客户产品</td>
+</tr>
+<tr>
+<td>S24 加工件平铺</td>
+<td>Crafted、产品页（16:9）</td>
+<td>调节杆、握把、配重片、锁扣、螺丝按受力顺序排开</td>
+<td>正顶拍，深色台面</td>
+<td>零件一套</td>
+<td>P09</td>
+<td>每件旁留位置，后期加材料标注</td>
+</tr>
+<tr>
+<td>S06-P 跌落静帧</td>
+<td>产品页 Durable、PR（16:9）</td>
+<td>哑铃落地瞬间，尺标入画</td>
+<td>从高速视频里抽帧</td>
+<td>计数牌</td>
+<td>P10</td>
+<td>只用橡胶地面的画面</td>
+</tr>
+<tr>
+<td>S21-P 称重读数</td>
+<td>S29 读数图底图（1:1）</td>
+<td>秤和读数正俯拍</td>
+<td>顶光，读数不反光</td>
+<td>电子秤</td>
+<td>—</td>
+<td>每档左右各拍一张，读数记入表格（±1.5% 已确认）</td>
+</tr>
+</tbody>
+</table></div>
+<h2>第 2 天上午 · 综合棚深色区</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>用在哪（尺寸）</th>
+<th>构图</th>
+<th>角度 / 布光</th>
+<th>道具 / 模特</th>
+<th>参考</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S15 电镀与滚花 ×3</td>
+<td>Crafted 影片卡封面、产品页（16:9 + 4:5）</td>
+<td>① 配重片边缘高光 ② 滚花握把 ③ 端盘 logo</td>
+<td>深色背景，单侧硬光，微距</td>
+<td>无</td>
+<td>P04、P05</td>
+<td>影片卡封面左侧留 40% 放文字</td>
+</tr>
+<tr>
+<td>S14 档位</td>
+<td>Easy 档位卡（4:3）</td>
+<td>选择器刻度与指示窗</td>
+<td>侧光</td>
+<td>无</td>
+<td>P07</td>
+<td>不拍微调片</td>
+</tr>
+<tr>
+<td>S09 满载持握</td>
+<td>Durable 锁固卡（16:9）</td>
+<td>手握 65 lb 水平伸出，配重片锁住、两头不下垂</td>
+<td>深色背景，轮廓光</td>
+<td>手模</td>
+<td>P12</td>
+<td>侧框不正对镜头</td>
+</tr>
+<tr>
+<td>S27 手握特写</td>
+<td>产品页（4:5）</td>
+<td>手握握把，拇指在推钮旁</td>
+<td>侧光</td>
+<td>手模</td>
+<td>P12、D17</td>
+<td>指甲整洁、无首饰</td>
+</tr>
+<tr>
+<td>S39 握把与推钮近景</td>
+<td>Easy、评论区回复（1:1）</td>
+<td>手掌入画，看得出握把长度；锌合金推钮的金属质感</td>
+<td>侧光</td>
+<td>手模</td>
+<td>P08</td>
+<td>回应“推钮像塑料”“握把太长”</td>
+</tr>
+<tr>
+<td>S34 P20 赠品 ×2</td>
+<td>预售条、优惠图（16:9 + 1:1）</td>
+<td>① P20 单品 ② 两只 P19 放在 P20 上</td>
+<td>深色背景，黑色架子加轮廓光</td>
+<td>P20、两对 P19</td>
+<td>P06、D13、D14</td>
+<td>亮银配黑，注意反光；需要白底版用 3D 渲染</td>
+</tr>
+<tr>
+<td>S31 开箱平铺</td>
+<td>产品页包装清单（1:1）</td>
+<td>两只哑铃、两个底座、说明书</td>
+<td>正顶拍，深色台面</td>
+<td>包装成品</td>
+<td>P03、P09</td>
+<td>不放微调片；包装未定稿则顺延</td>
+</tr>
+</tbody>
+</table></div>
+<h2>第 2 天下午 · 车库 / 客厅布景</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>用在哪（尺寸）</th>
+<th>构图</th>
+<th>角度 / 布光</th>
+<th>道具 / 模特</th>
+<th>参考</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S18 主 KV（必拍）</td>
+<td>首屏海报、广告主图（16:9 + 9:16 + 1:1）</td>
+<td>布置讲究的车库，男模刚放下哑铃，P19 在底座，旁边是 P20</td>
+<td>自然光 + 补光，产品是画面最亮处</td>
+<td>外籍男模、卧推凳、地胶</td>
+<td>P02、P11、D25</td>
+<td>3/4 侧面弱化侧框；三个比例同机位拍</td>
+</tr>
+<tr>
+<td>S08 推举 / 侧平举（必拍）</td>
+<td>Easy、广告（4:5）</td>
+<td>动作最高点</td>
+<td>侧光</td>
+<td>男模</td>
+<td>P14、P15、P21</td>
+<td>衣服无 logo</td>
+</tr>
+<tr>
+<td>S10 女性侧平举（必拍）</td>
+<td>P4 KV（4:5）</td>
+<td>客厅一角，轻重量档位</td>
+<td>柔光</td>
+<td>女模</td>
+<td>D08、D18</td>
+<td>体现 10 lb 起、每 5 lb 一档</td>
+</tr>
+<tr>
+<td>S05-P 放回底座换重</td>
+<td>产品页 Easy、S26 信息图底图（1:1）</td>
+<td>男模把哑铃放回底座、一推、提起</td>
+<td>侧光</td>
+<td>男模</td>
+<td>P16、P17、D16、D23</td>
+<td>从 S05 视频抽帧也可</td>
+</tr>
+<tr>
+<td>S11 锤式弯举 / S12 单臂划船（有余时）</td>
+<td>产品页动作图（1:1）</td>
+<td>动作中段</td>
+<td>侧光</td>
+<td>男模</td>
+<td>P13、P18、P19</td>
+<td>无</td>
+</tr>
+<tr>
+<td>S13 公寓一角（有余时）</td>
+<td>德国市场 KV（16:9）</td>
+<td>小空间里的 P19 + P20</td>
+<td>暖色室内光</td>
+<td>无</td>
+<td>D14</td>
+<td>体现“约 13 英寸、小空间”</td>
+</tr>
+<tr>
+<td>S20 居家静物（有余时）</td>
+<td>产品页场景图（16:9）</td>
+<td>P19 放在 P20 上，空间整洁</td>
+<td>自然光</td>
+<td>P20</td>
+<td>D07、D13</td>
+<td>无人</td>
+</tr>
+</tbody>
+</table></div>
+<h2>视频抽帧（不另拍）</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>用在哪（尺寸）</th>
+<th>取哪一帧</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S42-P 5 米跌落</td>
+<td>产品页耐摔、PR（16:9）</td>
+<td>哑铃在空中、剪刀车和高度标识同时入画</td>
+<td>配 Demonstration only 小字</td>
+</tr>
+<tr>
+<td>S06-P 跌落计数</td>
+<td>产品页耐摔（16:9）</td>
+<td>计数牌 150 / 150 与哑铃同框</td>
+<td>只用橡胶地面的画面</td>
+</tr>
+<tr>
+<td>S40-P 平衡</td>
+<td>产品页平衡（16:9）</td>
+<td>P19 与传统圆哑铃并排放倒、居中回稳</td>
+<td>传统哑铃不带品牌</td>
+</tr>
+<tr>
+<td>S23-P 插销锁片</td>
+<td>产品页配合紧（1:1）</td>
+<td>插销伸入配重片的瞬间</td>
+<td>微距清晰帧</td>
+</tr>
+</tbody>
+</table></div>
+<h2>设计出图（不拍）</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>用在哪（尺寸）</th>
+<th>内容</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S02 白底主图 ×6、S20 白底 360°</td>
+<td>Amazon 主图、产品页（2000×2000；360° 36 帧）</td>
+<td>3D 渲染纯白底：单只 3/4、正面、侧面、俯视、一对并排、放在底座里；产品占画面 85%</td>
+<td>可出（参考 P01、P26–P28）</td>
+</tr>
+<tr>
+<td>S07 材料爆炸图</td>
+<td>Crafted、产品页（16:10，另出白底版）</td>
+<td>3D 渲染，每个部件标材料：Q235 配重片、45 号钢握把、42CrMo 调节杆、201 侧框与底座、锌合金推钮、304 螺丝、金属锁扣</td>
+<td>可出</td>
+</tr>
+<tr>
+<td>S25 镀层厚度图</td>
+<td>产品页（1:1）</td>
+<td>三层电镀 9–10 μm 对比喷塑 0.1 mm，按纸张厚度比喻</td>
+<td>可出</td>
+</tr>
+<tr>
+<td>S26 三步信息图</td>
+<td>产品页、Amazon（1:1）</td>
+<td>放回底座 → 一推 → 提起，取自 S03–S05、S38</td>
+<td>第 2 天后</td>
+</tr>
+<tr>
+<td>S28 档位图</td>
+<td>产品页（1:1，美国 lb、德国 kg 各一）</td>
+<td>10–65 lb 每 5 lb 一档全部档位</td>
+<td>可出</td>
+</tr>
+<tr>
+<td>S29 称重读数图</td>
+<td>产品页（1:1）</td>
+<td>各档左右实测读数</td>
+<td>第 1 天称重后出（标注 ±1.5% 公差）</td>
+</tr>
+<tr>
+<td>S30 尺寸图</td>
+<td>产品页、Amazon（1:1）</td>
+<td>提起后 332 mm、含底座 354.6 mm、底座 355 × 180 mm、握把 Ø34 mm、片径 Ø184 mm</td>
+<td>可出</td>
+</tr>
+<tr>
+<td>质保卡</td>
+<td>产品页（1:1）</td>
+<td>Lifetime warranty for normal use</td>
+<td>可出</td>
+</tr>
+</tbody>
+</table></div>
+<p>卖点总表 12 个卖点与上面哪张图对应，见产品营销方案「产品页物料」表。</p>
+<h2>参考图</h2>
+<p>图 1 REP x PÉPIN（P01–P28）：深色棚拍细节与训练场景，第 2 天上午和下午的主要参考。</p>
+<p><a href="assets/shoot-ref/ref-pepin.jpg"><img alt="图 1 REP x PÉPIN 参考图" src="assets/shoot-ref/ref-pepin.jpg" /></a></p>
+<p>图 2 DB Stand（D01–D25）：底座与收纳、放回换重的手部动作、居家场景。</p>
+<p><a href="assets/shoot-ref/ref-dbstand.jpg"><img alt="图 2 DB Stand 参考图" src="assets/shoot-ref/ref-dbstand.jpg" /></a></p>
+<p><a href="assets/shoot-ref/ref-pepin.jpg">打开原图：REP x PÉPIN</a> · <a href="assets/shoot-ref/ref-dbstand.jpg">打开原图：DB Stand</a> · <a href="shoot-ref.html">全部参考案例（含视频）</a></p><p class="meta" style="margin-top:32px">© Cristobal Du Peiming (杜沛明) — All Rights Reserved / 知识产权所有</p></main></div></body></html>
